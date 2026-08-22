@@ -3,10 +3,12 @@ import { profile } from '../../data/content'
 import { MagneticButton } from '../ui/MagneticButton'
 import { TextReveal } from '../ui/TextReveal'
 import { ParticleField } from '../effects/ParticleField'
+import { GridOverlay } from '../effects/GridOverlay'
 
 export function FinalCTA() {
   return (
     <section id="contact" className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-void py-24">
+      <GridOverlay />
       <ParticleField className="pointer-events-none absolute inset-0 h-full w-full opacity-35" />
       <div
         className="pointer-events-none absolute inset-0"

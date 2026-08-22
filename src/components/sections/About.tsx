@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
 import { profile } from '../../data/content'
+import { GridOverlay } from '../effects/GridOverlay'
 
 export function About() {
   return (
-    <section id="about" className="relative bg-void py-24 sm:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 sm:px-10">
+    <section id="about" className="relative overflow-hidden bg-void py-24 sm:py-32">
+      <GridOverlay />
+      <div className="relative mx-auto max-w-[1600px] px-6 sm:px-10">
         <div className="mb-14 flex items-center gap-4">
           <span className="h-px w-8 bg-line" />
           <p className="font-body text-xs font-semibold tracking-[0.3em] text-violet uppercase">

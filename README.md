@@ -59,11 +59,10 @@ instead of showing placeholder text. Fill these in to unlock the rest of the
 experience:
 
 - `profile.github` — populates the final CTA's GitHub button (`profile.linkedin` is already filled in from the resume).
-- Per project in `projects[]`:
-  - `tech` — which of the stack technologies were actually used (also feeds the constellation).
-  - `links.demo`, `links.github` — only rendered when present.
-  - `caseStudy.howIBuilt`, `keyFeatures`, `aiIntelligence`, `uiProductExperience`, `challenges`, `outcome`.
-- `stack[].projects` — for each technology, which project slugs it was actually used in. This drives the constellation's hover connections.
+- `links.demo`, `links.github` on each project — only rendered when present.
+- The **Enterprise Expense Tracker & Fund Manager** project isn't in the resume, so its `tech` and `caseStudy` detail fields are still empty — same treatment applies (fill in `content.ts`, sections appear automatically).
+- **TrustBuy AI** and **Emotion-Aware Financial Companion** already have real `tech` and case-study detail pulled from the resume; `caseStudy.challenges` is still empty for both since the resume didn't state one.
+- `stack[].projects` — partially filled from the resume (Python, AI/ML, JavaScript, React and SQL are connected to real projects); Java, C++, Node.js and Git aren't tied to a specific project yet since nothing states where they were used.
 
 `certificates` is already filled in with your 14 real credentials — the source
 files live in `public/certificates/` and "View Credential" opens the actual
@@ -88,3 +87,10 @@ shows.
   and custom cursor all disable themselves.
 - The custom cursor and magnetic buttons disable themselves on touch/coarse
   pointers automatically.
+- `GridOverlay` (`src/components/effects/GridOverlay.tsx`) is the faint
+  drifting architectural grid behind the Hero, About, Certificates, Stack and
+  final sections — a recurring motif rather than a one-off effect.
+- `SpotlightGlow` (`src/components/effects/SpotlightGlow.tsx`) is a soft
+  light that follows the pointer across the whole site (desktop/fine-pointer
+  only), updated via CSS custom properties so it doesn't cause React
+  re-renders.

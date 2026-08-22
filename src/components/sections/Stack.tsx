@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { stack, type StackNode } from '../../data/content'
 import { SectionHeading } from '../ui/SectionHeading'
+import { GridOverlay } from '../effects/GridOverlay'
 import { usePrefersReducedMotion } from '../../lib/useReducedMotion'
 
 // Hand-placed, organic scatter — percentage coordinates within the field.
@@ -42,6 +43,7 @@ export function Stack() {
         />
 
         <div className="relative mt-16 aspect-[16/12] w-full overflow-hidden rounded-2xl border border-line bg-charcoal sm:aspect-[16/9]">
+          <GridOverlay fade={false} opacity={0.08} />
           <div
             className="pointer-events-none absolute inset-0 opacity-40"
             style={{ background: 'radial-gradient(50% 50% at 50% 40%, rgba(139,124,246,0.12), transparent 70%)' }}

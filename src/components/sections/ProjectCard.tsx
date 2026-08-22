@@ -13,18 +13,29 @@ function techLabel(id: string) {
   return stack.find((s) => s.id === id)?.label ?? id
 }
 
+function hexToRgba(hex: string, alpha: number) {
+  const value = parseInt(hex.replace('#', ''), 16)
+  const r = (value >> 16) & 255
+  const g = (value >> 8) & 255
+  const b = value & 255
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
+
 export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
+  const glow = hexToRgba(project.accent[0], 0.4)
+  const glowBorder = hexToRgba(project.accent[0], 0.55)
+
   return (
     <motion.button
       onClick={() => onOpen(project.slug)}
       data-cursor="view"
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 30, boxShadow: '0px 0px 0px 0px rgba(0,0,0,0)', borderColor: '#2a2a31' }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
-      whileHover={{ scale: 1.035 }}
+      whileHover={{ scale: 1.035, boxShadow: `0px 28px 64px -16px ${glow}`, borderColor: glowBorder }}
       whileTap={{ scale: 0.985 }}
-      className="group relative aspect-[4/5] w-[82vw] shrink-0 overflow-hidden rounded-2xl text-left ring-1 ring-line focus-visible:ring-2 focus-visible:ring-violet sm:aspect-video sm:w-[380px] md:w-[440px]"
+      className="group relative aspect-[4/5] w-[82vw] shrink-0 overflow-hidden rounded-2xl border border-line text-left sm:aspect-video sm:w-[380px] md:w-[440px]"
       aria-label={`View case study — ${project.title}`}
     >
       <div className="absolute inset-0">

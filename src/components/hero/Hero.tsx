@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { ParticleField } from '../effects/ParticleField'
+import { GridOverlay } from '../effects/GridOverlay'
 import { TextReveal } from '../ui/TextReveal'
 import { MagneticButton } from '../ui/MagneticButton'
 import { profile } from '../../data/content'
@@ -74,6 +75,9 @@ export function Hero({ onPlayIntro }: HeroProps) {
       onPointerMove={onPointerMove}
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-void px-6 pt-24 sm:px-10"
     >
+      {/* depth layer 0 — architectural grid, furthest back */}
+      <GridOverlay className="z-0" />
+
       {/* depth layer 1 — far ambient glow, slow parallax */}
       <div ref={bgLayerRef} className="pointer-events-none absolute inset-0">
         <div
@@ -90,6 +94,13 @@ export function Hero({ onPlayIntro }: HeroProps) {
       >
         <ParticleField className="h-full w-full opacity-60" />
       </motion.div>
+
+      {/* vignette — frames the shot, keeps focus centered */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 45%, transparent 45%, rgba(8,8,10,0.75) 100%)' }}
+      />
 
       <div className="relative z-10 mx-auto w-full max-w-[1600px]">
         <motion.p

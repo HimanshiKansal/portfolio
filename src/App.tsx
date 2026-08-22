@@ -4,6 +4,7 @@ import { Intro } from './components/intro/Intro'
 import { ProfilePicker } from './components/profiles/ProfilePicker'
 import { CustomCursor } from './components/cursor/CustomCursor'
 import { Grain } from './components/effects/Grain'
+import { SpotlightGlow } from './components/effects/SpotlightGlow'
 import { ScrollProgress } from './components/ui/ScrollProgress'
 import { Nav } from './components/nav/Nav'
 import { Hero } from './components/hero/Hero'
@@ -71,6 +72,7 @@ export default function App() {
   return (
     <>
       <CustomCursor />
+      <SpotlightGlow />
       <Grain />
       <ScrollProgress />
 

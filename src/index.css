@@ -24,6 +24,7 @@
   --animate-grain: grain 8s steps(10) infinite;
   --animate-drift: drift 22s ease-in-out infinite;
   --animate-pulse-soft: pulseSoft 4s ease-in-out infinite;
+  --animate-grid-drift: gridDrift 26s linear infinite;
 }
 
 @layer base {
@@ -147,6 +148,11 @@
 @keyframes pulseSoft {
   0%, 100% { opacity: 0.5; }
   50% { opacity: 1; }
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 56px 112px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

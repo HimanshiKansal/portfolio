@@ -72,7 +72,7 @@ export const projects: Project[] = [
     title: 'TrustBuy AI',
     tagline: 'Adaptive AI Purchase Intelligence Platform',
     categories: ['ai'],
-    tech: [],
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'Qdrant', 'Next.js', 'TypeScript', 'Claude API'],
     accent: ['#7c6cf0', '#2a2450'],
     links: {},
     caseStudy: {
@@ -82,12 +82,19 @@ export const projects: Project[] = [
         'A platform that reasons about purchase intent rather than just reacting to it has a real chance at being more useful, and more trustworthy, than a standard recommendation feed.',
       idea:
         'TrustBuy AI is built around adaptive intelligence for purchase decisions — a system that adjusts its guidance as intent and context change, rather than treating every visit the same way.',
-      howIBuilt: '',
-      keyFeatures: [],
-      aiIntelligence: '',
-      uiProductExperience: '',
+      howIBuilt:
+        'A FastAPI backend in Python handles scanning and verification, using Celery and Redis for background job processing and Qdrant for vector search, with PostgreSQL as the system of record. A Next.js and TypeScript frontend integrates the Claude API to turn raw scan data into real-time trust scores, scan verdicts and automated dispute letters.',
+      keyFeatures: [
+        'Detects fraudulent ads, websites and sellers before a purchase is made',
+        'Real-time trust scores and scan verdicts generated via the Claude API',
+        'Automated dispute letters — itemized evidence instead of a single opaque score',
+      ],
+      aiIntelligence:
+        'Claude API calls turn raw scan signals into human-readable trust scores and verdicts, and draft the itemized evidence behind each dispute letter — replacing a single opaque score with a reasoned, auditable case.',
+      uiProductExperience:
+        'The flow stays simple end to end: a URL or listing in, a trust score and itemized evidence out, with the reasoning always visible instead of hidden behind a single number.',
       challenges: '',
-      outcome: '',
+      outcome: 'In active development since May 2026.',
     },
   },
   {
@@ -95,7 +102,7 @@ export const projects: Project[] = [
     title: 'Emotion-Aware Financial Companion',
     tagline: 'Finance, designed around how Gen-Z actually feels about money',
     categories: ['ai', 'finance'],
-    tech: [],
+    tech: ['Python', 'NLP', 'Large Language Models (LLMs)'],
     accent: ['#5fb8dd', '#20304a'],
     links: {},
     caseStudy: {
@@ -105,12 +112,18 @@ export const projects: Project[] = [
         'For a generation that often disengages from money management out of overwhelm, a product that acknowledges emotional context can meet people where they actually are.',
       idea:
         'An intelligent finance companion designed around emotional context — built specifically with Gen-Z users in mind, rather than adapting a legacy finance product for a younger audience.',
-      howIBuilt: '',
-      keyFeatures: [],
-      aiIntelligence: '',
+      howIBuilt:
+        'The engine underneath is an NLP-based conversational system in Python, using large language models for emotion classification, sentiment analysis and context-aware response generation. An adaptive conversation pipeline adjusts each response in real time based on the detected emotional state, rather than following a fixed script.',
+      keyFeatures: [
+        'Real-time emotion classification and sentiment analysis on user input',
+        'Context-aware response generation instead of scripted replies',
+        'An adaptive pipeline that personalizes each response as detected emotion changes',
+      ],
+      aiIntelligence:
+        "Large language models drive both the emotion classification and the response generation, so the system reacts to how something is said, not just what it asks — adjusting tone and content to the user's emotional state in real time.",
       uiProductExperience: '',
       challenges: '',
-      outcome: '',
+      outcome: 'Built between January and March 2026.',
     },
   },
   {
@@ -244,12 +257,12 @@ export interface StackNode {
 export const stack: StackNode[] = [
   { id: 'java', label: 'Java', projects: [] },
   { id: 'cpp', label: 'C++', projects: [] },
-  { id: 'javascript', label: 'JavaScript', projects: [] },
-  { id: 'react', label: 'React', projects: [] },
+  { id: 'javascript', label: 'JavaScript', projects: ['trustbuy-ai'] },
+  { id: 'react', label: 'React', projects: ['trustbuy-ai'] },
   { id: 'nodejs', label: 'Node.js', projects: [] },
-  { id: 'python', label: 'Python', projects: [] },
-  { id: 'aiml', label: 'AI / ML', projects: [] },
-  { id: 'sql', label: 'SQL', projects: [] },
+  { id: 'python', label: 'Python', projects: ['trustbuy-ai', 'emotion-aware-financial-companion'] },
+  { id: 'aiml', label: 'AI / ML', projects: ['trustbuy-ai', 'emotion-aware-financial-companion'] },
+  { id: 'sql', label: 'SQL', projects: ['trustbuy-ai'] },
   { id: 'git', label: 'Git', projects: [] },
 ]
 

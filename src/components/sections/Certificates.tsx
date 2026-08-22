@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { certificates } from '../../data/content'
 import { SectionHeading } from '../ui/SectionHeading'
+import { GridOverlay } from '../effects/GridOverlay'
 
 function RibbonIcon() {
   return (
@@ -13,8 +14,9 @@ function RibbonIcon() {
 
 export function Certificates() {
   return (
-    <section id="certificates" className="relative bg-void py-24 sm:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 sm:px-10">
+    <section id="certificates" className="relative overflow-hidden bg-void py-24 sm:py-32">
+      <GridOverlay />
+      <div className="relative mx-auto max-w-[1600px] px-6 sm:px-10">
         <SectionHeading
           eyebrow="Credentials"
           title="Certificates"
