@@ -55,6 +55,17 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
   }, [])
 
   const techTags = project.tech.map((id) => stack.find((s) => s.id === id)?.label ?? id)
+  const hasCaseStudyContent = Boolean(
+    cs.problem ||
+      cs.whyItMatters ||
+      cs.idea ||
+      cs.howIBuilt ||
+      cs.keyFeatures?.length ||
+      cs.aiIntelligence ||
+      cs.uiProductExperience ||
+      cs.challenges ||
+      cs.outcome,
+  )
 
   return (
     <motion.div
@@ -81,13 +92,17 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-void/20" />
 
           <div className="relative flex h-full flex-col justify-end px-6 pb-14 sm:px-10 lg:px-16">
-            <p className="mb-4 font-body text-xs font-semibold tracking-[0.3em] text-ice uppercase">
-              {project.categories.join(' / ')}
-            </p>
+            {project.categories.length > 0 && (
+              <p className="mb-4 font-body text-xs font-semibold tracking-[0.3em] text-ice uppercase">
+                {project.categories.join(' / ')}
+              </p>
+            )}
             <h1 className="max-w-4xl text-balance font-display text-5xl font-medium leading-[0.98] tracking-[-0.02em] text-off-white sm:text-6xl lg:text-7xl">
               <TextReveal text={project.title} stagger={0.06} />
             </h1>
-            <p className="mt-5 max-w-xl text-balance font-body text-base text-fog sm:text-lg">{project.tagline}</p>
+            {project.tagline && (
+              <p className="mt-5 max-w-xl text-balance font-body text-base text-fog sm:text-lg">{project.tagline}</p>
+            )}
           </div>
         </motion.div>
 
@@ -118,17 +133,31 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
 
         {/* body */}
         <div className="mx-auto max-w-4xl px-6 pb-28 sm:px-10 lg:px-0">
-          <CaseSection label="Problem">
-            <p className="font-body text-lg leading-relaxed text-fog">{cs.problem}</p>
-          </CaseSection>
+          {!hasCaseStudyContent && (
+            <div className="flex flex-col items-start gap-3 border-t border-line py-14 text-mist sm:items-center sm:text-center">
+              <p className="font-body text-sm">
+                The full case study for this one is still being written — check back soon for the story behind it.
+              </p>
+            </div>
+          )}
 
-          <CaseSection label="Why It Matters">
-            <p className="font-body text-lg leading-relaxed text-fog">{cs.whyItMatters}</p>
-          </CaseSection>
+          {cs.problem && (
+            <CaseSection label="Problem">
+              <p className="font-body text-lg leading-relaxed text-fog">{cs.problem}</p>
+            </CaseSection>
+          )}
 
-          <CaseSection label="The Idea">
-            <p className="font-body text-lg leading-relaxed text-fog">{cs.idea}</p>
-          </CaseSection>
+          {cs.whyItMatters && (
+            <CaseSection label="Why It Matters">
+              <p className="font-body text-lg leading-relaxed text-fog">{cs.whyItMatters}</p>
+            </CaseSection>
+          )}
+
+          {cs.idea && (
+            <CaseSection label="The Idea">
+              <p className="font-body text-lg leading-relaxed text-fog">{cs.idea}</p>
+            </CaseSection>
+          )}
 
           {cs.howIBuilt && (
             <CaseSection label="How I Built It">
@@ -136,7 +165,7 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
             </CaseSection>
           )}
 
-          {cs.keyFeatures.length > 0 && (
+          {cs.keyFeatures && cs.keyFeatures.length > 0 && (
             <CaseSection label="Key Features">
               <ul className="flex flex-col gap-3">
                 {cs.keyFeatures.map((f, i) => (

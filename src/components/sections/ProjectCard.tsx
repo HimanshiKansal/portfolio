@@ -49,21 +49,23 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
       <div className="absolute inset-0 hidden bg-gradient-to-t from-void via-void/60 to-void/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 md:block" />
 
       <div className="relative flex h-full flex-col justify-end p-5 sm:p-6">
-        <p className="mb-2 font-body text-[10px] font-semibold tracking-[0.25em] text-ice uppercase opacity-80">
-          {project.categories.join(' / ')}
-        </p>
+        {project.categories.length > 0 && (
+          <p className="mb-2 font-body text-[10px] font-semibold tracking-[0.25em] text-ice uppercase opacity-80">
+            {project.categories.join(' / ')}
+          </p>
+        )}
 
         <h3 className="font-display text-2xl font-medium leading-tight text-off-white sm:text-3xl">
           {project.title}
         </h3>
 
         {/* mobile: static, always-visible summary */}
-        <p className="mt-2 font-body text-sm text-fog md:hidden">{project.tagline}</p>
+        {project.tagline && <p className="mt-2 font-body text-sm text-fog md:hidden">{project.tagline}</p>}
 
         {/* desktop: hover-revealed detail — driven by the card's own hover, so it
             works from the first pointer-enter rather than needing height to reveal itself */}
         <div className="hidden translate-y-3 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 md:block">
-          <p className="mt-2 max-w-[90%] font-body text-sm text-fog">{project.tagline}</p>
+          {project.tagline && <p className="mt-2 max-w-[90%] font-body text-sm text-fog">{project.tagline}</p>}
 
           {project.tech.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">

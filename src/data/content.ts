@@ -14,9 +14,8 @@ export const profile = {
   tagline: 'A Developer. A Builder. A Problem Solver.',
   positioning:
     'Building intelligent products at the intersection of software, AI and thoughtful design.',
-  email: 'hiloo1423@gmail.com',
-  // TODO — share your GitHub URL and it'll go live in the nav/footer/final section.
-  github: '',
+  email: 'himamshikansal80@gmail.com',
+  github: 'https://github.com/Himanshik23',
   linkedin: 'https://www.linkedin.com/in/himanshi-kansal-ag/',
   // Editorial statement for the About section — provided by you.
   aboutStatement: ['Currently building.', 'Constantly learning.', 'Obsessed with turning ideas into products.'],
@@ -32,27 +31,23 @@ export const profile = {
 export type ProjectCategory = 'ai' | 'engineering' | 'finance'
 
 export interface CaseStudySection {
-  problem: string
-  whyItMatters: string
-  idea: string
-  /** TODO — how it was actually built (architecture / approach). Empty until confirmed. */
-  howIBuilt: string
-  /** TODO — real, specific feature bullets. */
-  keyFeatures: string[]
-  /** TODO — concrete AI/ML techniques actually used, if any. */
-  aiIntelligence: string
-  /** TODO — concrete UI/UX decisions worth calling out. */
-  uiProductExperience: string
-  /** TODO — real challenges encountered. */
-  challenges: string
-  /** TODO — real, honest outcome/status (e.g. in development, deployed, academic project). */
-  outcome: string
+  /** All fields optional — a freshly-added project may only have a title so far. */
+  problem?: string
+  whyItMatters?: string
+  idea?: string
+  howIBuilt?: string
+  keyFeatures?: string[]
+  aiIntelligence?: string
+  uiProductExperience?: string
+  challenges?: string
+  outcome?: string
 }
 
 export interface Project {
   slug: string
   title: string
-  tagline: string
+  /** Optional — omitted on the card/case-study hero until there's real copy. */
+  tagline?: string
   categories: ProjectCategory[]
   /** Confirmed technologies for this project — subset of stack.ts ids. Empty until confirmed. */
   tech: string[]
@@ -148,6 +143,46 @@ export const projects: Project[] = [
       challenges: '',
       outcome: '',
     },
+  },
+  // The four below are newly added — title only for now. Tagline, categories,
+  // tech and case-study detail are intentionally omitted rather than guessed;
+  // the card and case study render gracefully with just a title until real
+  // information (and links) comes in.
+  {
+    slug: 'ai-ares-hackathon',
+    title: 'AI Ares Hackathon',
+    categories: [],
+    tech: [],
+    accent: ['#9b6cf0', '#241a3d'],
+    links: {},
+    caseStudy: {},
+  },
+  {
+    slug: 'campusbuzz',
+    title: 'CampusBuzz',
+    categories: [],
+    tech: [],
+    accent: ['#5fd0d8', '#153035'],
+    links: {},
+    caseStudy: {},
+  },
+  {
+    slug: 'pvfpe',
+    title: 'PVFPE',
+    categories: [],
+    tech: [],
+    accent: ['#8f8fae', '#1c1c26'],
+    links: {},
+    caseStudy: {},
+  },
+  {
+    slug: 'moodmint',
+    title: 'MoodMint',
+    categories: [],
+    tech: [],
+    accent: ['#5ed9a8', '#123227'],
+    links: {},
+    caseStudy: {},
   },
 ]
 
