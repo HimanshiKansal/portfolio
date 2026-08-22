@@ -73,6 +73,13 @@ and some copy changes:
   role-label chip, instead of a plain rounded rectangle.
 - New `src/lib/color.ts` (`hexToRgba`) — was duplicated in `ProjectCard`,
   now shared with `ProfilePicker`.
+- `ProjectCard` cycles a layout every 3 cards (`layoutFor` in
+  `ProjectCard.tsx`, driven purely by grid index so it stays consistent
+  whichever Work filter is active): **featured** (`lg:col-span-2`, bigger
+  visual and title), **split** (mockup and text side-by-side on `lg+` via
+  `lg:flex-row`), **standard** (a `lg:mt-10` stagger). Same browser-mockup
+  visual language throughout — only the composition varies. All three
+  collapse to the same stacked single-column layout below `lg`.
 
 ## Navigation architecture
 
