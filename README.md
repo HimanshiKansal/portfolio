@@ -58,8 +58,7 @@ than filled with invented details — the UI gracefully omits anything empty
 instead of showing placeholder text. Fill these in to unlock the rest of the
 experience:
 
-- `profile.github`, `profile.linkedin` — populates the nav/footer/final CTA buttons.
-- `profile.focus` — one or two lines on education / current focus for the About section.
+- `profile.github` — populates the final CTA's GitHub button (`profile.linkedin` is already filled in from the resume).
 - Per project in `projects[]`:
   - `tech` — which of the stack technologies were actually used (also feeds the constellation).
   - `links.demo`, `links.github` — only rendered when present.
@@ -70,6 +69,11 @@ experience:
 files live in `public/certificates/` and "View Credential" opens the actual
 document. Add a new one the same way: drop the file in `public/certificates/`
 and add a matching entry to `certificates` in `content.ts`.
+
+`profile.focus` is filled in too, sourced from `Himanshi_Resume1.pdf`
+(education, the IBM internship, and the Labyrinth leadership role) — edit the
+`label`/`detail` pairs directly in `content.ts` if you want to change what
+shows.
 
 ## Design notes
 

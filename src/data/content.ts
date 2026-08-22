@@ -15,14 +15,18 @@ export const profile = {
   positioning:
     'Building intelligent products at the intersection of software, AI and thoughtful design.',
   email: 'hiloo1423@gmail.com',
-  // TODO — share these and they'll go live in the nav, footer and final section.
+  // TODO — share your GitHub URL and it'll go live in the nav/footer/final section.
   github: '',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/himanshi-kansal-ag/',
   // Editorial statement for the About section — provided by you.
   aboutStatement: ['Currently building.', 'Constantly learning.', 'Obsessed with turning ideas into products.'],
-  // TODO — one or two lines on education / current focus, in your own words.
-  // Left empty on purpose: the About section simply omits this line until it's real.
-  focus: [] as string[],
+  // Credits-style facts for the About section — sourced from the resume, kept to
+  // short, editorial lines rather than a CV dump.
+  focus: [
+    { label: 'Education', detail: 'BCA in Computer Applications, CHRIST (Deemed to be University) — Bengaluru, Class of 2027' },
+    { label: 'Experience', detail: 'Front-End Developer Intern, IBM India' },
+    { label: 'Leadership', detail: 'Head of Code Craft, Labyrinth — the Computer Science club at CHRIST' },
+  ],
 } as const
 
 export type ProjectCategory = 'ai' | 'engineering' | 'finance'

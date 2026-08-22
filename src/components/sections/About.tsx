@@ -41,19 +41,22 @@ export function About() {
             </motion.p>
 
             {profile.focus.length > 0 && (
-              <motion.ul
+              <motion.dl
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.42 }}
-                className="flex flex-col gap-3 border-t border-line pt-6"
+                className="flex flex-col gap-5 border-t border-line pt-6"
               >
-                {profile.focus.map((line, i) => (
-                  <li key={i} className="font-body text-sm text-mist">
-                    {line}
-                  </li>
+                {profile.focus.map((item, i) => (
+                  <div key={i} className="flex flex-col gap-1">
+                    <dt className="font-body text-[10px] font-semibold tracking-[0.25em] text-smoke uppercase">
+                      {item.label}
+                    </dt>
+                    <dd className="font-body text-sm text-off-white">{item.detail}</dd>
+                  </div>
                 ))}
-              </motion.ul>
+              </motion.dl>
             )}
           </div>
         </div>
