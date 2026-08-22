@@ -21,12 +21,24 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/himanshi-kansal-ag/',
   // Editorial statement for the About section — provided by you.
   aboutStatement: ['Currently building.', 'Constantly learning.', 'Obsessed with turning ideas into products.'],
+  // A couple of flowing paragraphs (not bullets) for the "Story So Far" —
+  // synthesized from the resume, kept in the site's voice.
+  story: [
+    'BCA student at CHRIST (Deemed to be University), Bengaluru, building toward software and front-end development roles through a mix of coursework, an internship, and independent projects — not one or the other.',
+    'That included a Front-End Developer internship at IBM India, where responsive UI work for the Enhanced Ancillary Vendor Repository turned into real, shipped components — built in HTML, CSS and JavaScript, tested across devices, and built alongside developers and designers rather than in isolation.',
+  ],
+  // TODO — a real photo. Drop the file in public/ and point this at it,
+  // e.g. '/profile.jpg'. Left empty on purpose: the About panel simply
+  // omits the photo slot until it's real.
+  photo: '',
   // Credits-style facts for the About section — sourced from the resume, kept to
   // short, editorial lines rather than a CV dump.
   focus: [
     { label: 'Education', detail: 'BCA in Computer Applications, CHRIST (Deemed to be University) — Bengaluru, Class of 2027' },
-    { label: 'Experience', detail: 'Front-End Developer Intern, IBM India' },
-    { label: 'Leadership', detail: 'Head of Code Craft, Labyrinth — the Computer Science club at CHRIST' },
+    { label: 'Internship', detail: 'Front-End Developer Intern, IBM India — shipped production UI for an enterprise vendor platform' },
+    { label: 'Leading', detail: 'Code Craft at Labyrinth, the Computer Science club at CHRIST' },
+    { label: 'Volunteering', detail: 'Operations at CAPS Club and as a Digital Mission Trainer, CHRIST' },
+    { label: 'Recognition', detail: '1st place, TechLeons Technical Competition — CHRIST (Deemed to be University)' },
   ],
 } as const
 

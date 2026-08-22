@@ -83,7 +83,13 @@ a scrolling webpage:
   destination (Projects / Certificates / About / Stack / Contact) instead of
   a person, and picking one opens that panel.
 - **AboutContent** (`src/components/sections/About.tsx`) — the editorial
-  "Person Behind the Code" panel.
+  "Person Behind the Code" panel: the big statement, a "Story So Far"
+  narrative (education + the IBM internship, in flowing prose, sourced from
+  the resume), a count-up stats strip (`projects.length`/`certificates.length`/
+  `stack.length` — always accurate since it's computed, never hand-typed),
+  an expanded credits list (education, internship, leadership, volunteering,
+  recognition), and a photo slot that's wired up but stays hidden until
+  `profile.photo` is set (see the checklist).
 - **StackContent** (`src/components/sections/Stack.tsx`) — the interactive
   tech constellation. Hovering/focusing a node highlights the projects it's
   actually been used in (from `content.ts`), rather than just listing skills.
@@ -115,10 +121,16 @@ files live in `public/certificates/` and "View Credential" opens the actual
 document. Add a new one the same way: drop the file in `public/certificates/`
 and add a matching entry to `certificates` in `content.ts`.
 
-`profile.focus` is filled in too, sourced from `Himanshi_Resume1.pdf`
-(education, the IBM internship, and the Labyrinth leadership role) — edit the
-`label`/`detail` pairs directly in `content.ts` if you want to change what
-shows.
+`profile.focus` and `profile.story` are filled in too, sourced from
+`Himanshi_Resume1.pdf` — edit them directly in `content.ts` if you want to
+change what shows.
+
+**`profile.photo` is still empty — this is the one field a chat paste can't
+fill.** There's no way for Claude to pull an image out of the conversation
+and save it as a file; drop the photo into `public/` yourself (e.g.
+`public/profile.jpg`) and set `profile.photo = '/profile.jpg'` in
+`content.ts`. The About panel is already wired to show it — grayscale with a
+violet tint to match the rest of the site — the moment that field is set.
 
 ## Design notes
 
