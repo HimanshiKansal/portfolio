@@ -63,10 +63,13 @@ a scrolling webpage:
 - **Hero** (`src/components/hero`) — the entire homepage now: name, role,
   positioning statement, two CTAs, ambient particles, and a GSAP
   scroll-parallax on the background layers.
-- **WorkContent** (`src/components/sections/Work.tsx`) — the streaming-style
-  rows: a "Continue Exploring" row that jumps to another panel, then
-  Featured / AI + Intelligence / Engineering rows built from the same real
-  projects, recategorized rather than duplicated with fake ones.
+- **WorkContent** (`src/components/sections/Work.tsx`) — a "Continue
+  Exploring" row that jumps to another panel, an All / AI + Intelligence /
+  Engineering filter, and a genuinely scrollable `ProjectGrid` (real vertical
+  scroll with the panel, not a hidden horizontal drag row) of `ProjectCard`s.
+  Each card is a light "browser window" mockup — chrome bar, then a real
+  off-white screen with the project's generative art on it — standing in for
+  an actual product screenshot instead of a full-bleed abstract gradient.
 - **Case study** (`src/components/caseStudy`) — the full-screen project
   detail view, nested inside the Work panel via `/work/<slug>`. Sections
   only render when there's real content for them (see the checklist below)

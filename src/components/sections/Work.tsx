@@ -1,7 +1,8 @@
-import { projects } from '../../data/content'
+import { useState } from 'react'
+import { projects, type ProjectCategory } from '../../data/content'
 import type { SectionKey } from '../../lib/useAppRoute'
 import { ContinueExploring } from './ContinueExploring'
-import { ProjectRow } from './ProjectRow'
+import { ProjectGrid } from './ProjectGrid'
 import { SectionHeading } from '../ui/SectionHeading'
 
 interface WorkContentProps {
@@ -9,9 +10,20 @@ interface WorkContentProps {
   onNavigate: (section: SectionKey) => void
 }
 
+type Filter = 'all' | ProjectCategory
+
+const FILTERS: { key: Filter; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'ai', label: 'AI + Intelligence' },
+  { key: 'engineering', label: 'Engineering' },
+]
+
 export function WorkContent({ onOpen, onNavigate }: WorkContentProps) {
-  const aiProjects = projects.filter((p) => p.categories.includes('ai'))
-  const engineeringProjects = projects.filter((p) => p.categories.includes('engineering'))
+  const [filter, setFilter] = useState<Filter>('all')
+  const availableFilters = FILTERS.filter(
+    (f) => f.key === 'all' || projects.some((p) => p.categories.includes(f.key as ProjectCategory)),
+  )
+  const visible = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter))
 
   return (
     <div className="relative">
@@ -26,9 +38,25 @@ export function WorkContent({ onOpen, onNavigate }: WorkContentProps) {
       <div className="mt-14 pb-16">
         <ContinueExploring onNavigate={onNavigate} />
 
-        <ProjectRow title="Featured Projects" eyebrow="Start Here" projects={projects} onOpen={onOpen} />
-        <ProjectRow title="AI + Intelligence" eyebrow="Applied Intelligence" projects={aiProjects} onOpen={onOpen} />
-        <ProjectRow title="Engineering" eyebrow="Systems & Architecture" projects={engineeringProjects} onOpen={onOpen} />
+        <div className="mb-8 flex flex-wrap gap-2 px-6 sm:px-10">
+          {availableFilters.map((f) => (
+            <button
+              key={f.key}
+              onClick={() => setFilter(f.key)}
+              data-cursor="link"
+              aria-current={filter === f.key ? 'true' : undefined}
+              className={`rounded-full border px-4 py-2 font-body text-xs font-semibold tracking-[0.15em] uppercase transition-colors ${
+                filter === f.key
+                  ? 'border-violet bg-violet/15 text-off-white'
+                  : 'border-line text-mist hover:border-off-white hover:text-off-white'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        <ProjectGrid projects={visible} onOpen={onOpen} />
       </div>
     </div>
   )

@@ -21,6 +21,11 @@ function hexToRgba(hex: string, alpha: number) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
+/**
+ * Streaming-card shell around a light "browser window" mockup — the closest
+ * an original, non-invented visual can get to a genuine product screenshot,
+ * rather than a full-bleed abstract gradient pretending to be one.
+ */
 export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
   const glow = hexToRgba(project.accent[0], 0.4)
   const glowBorder = hexToRgba(project.accent[0], 0.55)
@@ -32,43 +37,49 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
       initial={{ opacity: 0, y: 30, boxShadow: '0px 0px 0px 0px rgba(0,0,0,0)', borderColor: '#2a2a31' }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
-      whileHover={{ scale: 1.035, boxShadow: `0px 28px 64px -16px ${glow}`, borderColor: glowBorder }}
-      whileTap={{ scale: 0.985 }}
-      className="group relative aspect-[4/5] w-[82vw] shrink-0 overflow-hidden rounded-2xl border border-line text-left sm:aspect-video sm:w-[380px] md:w-[440px]"
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: (index % 6) * 0.06 }}
+      whileHover={{ scale: 1.02, boxShadow: `0px 28px 64px -16px ${glow}`, borderColor: glowBorder }}
+      whileTap={{ scale: 0.99 }}
+      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-charcoal p-2.5 text-left sm:p-3"
       aria-label={`View case study — ${project.title}`}
     >
-      <div className="absolute inset-0">
-        <AuroraBackground colors={project.accent} variant={index} />
+      {/* browser chrome */}
+      <div className="mb-2.5 flex items-center gap-2 px-1.5 sm:mb-3">
+        <span className="flex gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-smoke" />
+          <span className="h-2 w-2 rounded-full bg-smoke" />
+          <span className="h-2 w-2 rounded-full bg-smoke" />
+        </span>
+        <span className="h-4 flex-1 rounded-full bg-void/50" />
       </div>
 
-      {/* base gradient, always present for legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent" />
+      {/* the "screen" — a genuine light-mode mockup instead of an abstract dark banner */}
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+        <motion.div
+          initial={{ scale: 1.06 }}
+          whileHover={{ scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-0"
+        >
+          <AuroraBackground colors={project.accent} variant={index} tone="light" />
+        </motion.div>
+      </div>
 
-      {/* stronger gradient revealed on hover/focus */}
-      <div className="absolute inset-0 hidden bg-gradient-to-t from-void via-void/60 to-void/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 md:block" />
-
-      <div className="relative flex h-full flex-col justify-end p-5 sm:p-6">
+      {/* footer — always-legible dark panel, no longer riding on top of an image */}
+      <div className="flex flex-col gap-2 px-1.5 pb-1 pt-4 sm:pt-5">
         {project.categories.length > 0 && (
-          <p className="mb-2 font-body text-[10px] font-semibold tracking-[0.25em] text-ice uppercase opacity-80">
+          <p className="font-body text-[10px] font-semibold tracking-[0.25em] text-ice uppercase opacity-80">
             {project.categories.join(' / ')}
           </p>
         )}
 
-        <h3 className="font-display text-2xl font-medium leading-tight text-off-white sm:text-3xl">
-          {project.title}
-        </h3>
+        <h3 className="font-display text-xl font-medium leading-tight text-off-white sm:text-2xl">{project.title}</h3>
 
-        {/* mobile: static, always-visible summary */}
-        {project.tagline && <p className="mt-2 font-body text-sm text-fog md:hidden">{project.tagline}</p>}
+        {project.tagline && <p className="font-body text-sm text-fog">{project.tagline}</p>}
 
-        {/* desktop: hover-revealed detail — driven by the card's own hover, so it
-            works from the first pointer-enter rather than needing height to reveal itself */}
-        <div className="hidden translate-y-3 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100 md:block">
-          {project.tagline && <p className="mt-2 max-w-[90%] font-body text-sm text-fog">{project.tagline}</p>}
-
+        <div className="mt-1 hidden max-h-0 flex-col gap-3 overflow-hidden opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:max-h-40 group-hover:opacity-100 group-focus:max-h-40 group-focus:opacity-100 md:flex">
           {project.tech.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2">
               {project.tech.map((id) => (
                 <span
                   key={id}
@@ -80,13 +91,20 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
             </div>
           )}
 
-          <span className="mt-4 inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.2em] text-off-white uppercase">
+          <span className="inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.2em] text-off-white uppercase">
             View Project
             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
               <path d="M1 5h11.5M8 1l4.5 4L8 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
         </div>
+
+        <span className="mt-1 inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.2em] text-mist uppercase md:hidden">
+          View Project
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+            <path d="M1 5h11.5M8 1l4.5 4L8 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </div>
     </motion.button>
   )
