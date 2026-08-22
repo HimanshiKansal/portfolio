@@ -5,9 +5,9 @@ import { TextReveal } from '../ui/TextReveal'
 import { ParticleField } from '../effects/ParticleField'
 import { GridOverlay } from '../effects/GridOverlay'
 
-export function FinalCTA() {
+export function ContactContent() {
   return (
-    <section id="contact" className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-void py-24">
+    <div className="relative flex min-h-[75vh] flex-col justify-between overflow-hidden py-16 sm:py-20">
       <GridOverlay />
       <ParticleField className="pointer-events-none absolute inset-0 h-full w-full opacity-35" />
       <div
@@ -75,6 +75,6 @@ export function FinalCTA() {
           Fin.
         </motion.p>
       </div>
-    </section>
+    </div>
   )
 }

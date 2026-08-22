@@ -17,36 +17,75 @@ npm run preview  # serve the production build locally
 npm run lint      # oxlint
 ```
 
+## Navigation architecture
+
+The homepage is just the Hero now — clicking a nav item doesn't scroll
+anywhere. Instead it opens that section as an independent full-screen panel
+("window") on top of the still-alive homepage, closer to a desktop app than
+a scrolling webpage:
+
+- **`src/lib/useAppRoute.ts`** is the single router for the whole app. It
+  owns one `{ section, projectSlug }` state, parses/writes the URL
+  (`/`, `/about`, `/work`, `/certificates`, `/stack`, `/contact`, and the
+  pre-existing `/work/<slug>` nested inside the Work panel), and reacts to
+  the browser back/forward buttons via `popstate`. `openSection`/`closeSection`
+  drive panels; `openProject`/`closeProject` drive the case study nested
+  inside the Work panel — closing a case study returns to the Work panel,
+  not all the way home, and Escape closes exactly one layer at a time
+  (`SectionPanel`'s `dismissOnEscape` prop is turned off while a case study
+  is open on top of it).
+- **`src/components/panel/SectionPanel.tsx`** is the one reusable "window"
+  shell — dimmed/blurred homepage behind, a large inset card in front with
+  its own header (title, a quick cross-panel nav, and Close) and its own
+  independently-scrolling body. All five sections render through this same
+  component instead of five separate modal implementations.
+- **`src/lib/useBodyScrollLock.ts`** is a reference-counted scroll lock —
+  plain boolean toggling breaks the moment two overlays are open at once (a
+  panel with a case study on top of it), since whichever unmounts first
+  would reset scroll for the other that's still open.
+- Section components were refactored from full page sections into
+  panel-ready content components — `WorkContent`, `AboutContent`,
+  `StackContent`, `CertificatesContent` (still in their original files under
+  `src/components/sections/`), and `ContactContent` (in `FinalCTA.tsx`).
+  They're unaware of being inside a panel vs. a page; `App.tsx` just renders
+  the right one based on `route.section`.
+- The intro and profile picker are untouched, except the profile picker's
+  tiles now call `openSection` instead of scrolling. A direct link to
+  `/about` (or any section) skips the intro/profile flow entirely and opens
+  that panel immediately.
+
 ## How the site is structured
 
 - **Intro** (`src/components/intro`) — the full-black premiere sequence on
   first load. Runs once per browser tab (tracked in `sessionStorage`), is
   skippable, and can be replayed any time via the hero's "Play Intro" button.
   Automatically disabled for visitors with `prefers-reduced-motion` on.
-- **Hero** (`src/components/hero`) — name, role, positioning statement, two
-  CTAs, ambient particles, and a GSAP scroll-parallax on the background layers.
-- **Work** (`src/components/sections/Work.tsx`) — the streaming-style rows:
-  a "Continue Exploring" table-of-contents row, then Featured / AI +
-  Intelligence / Engineering rows built from the same three real projects,
-  recategorized rather than duplicated with fake ones.
+- **Hero** (`src/components/hero`) — the entire homepage now: name, role,
+  positioning statement, two CTAs, ambient particles, and a GSAP
+  scroll-parallax on the background layers.
+- **WorkContent** (`src/components/sections/Work.tsx`) — the streaming-style
+  rows: a "Continue Exploring" row that jumps to another panel, then
+  Featured / AI + Intelligence / Engineering rows built from the same real
+  projects, recategorized rather than duplicated with fake ones.
 - **Case study** (`src/components/caseStudy`) — the full-screen project
-  detail view. Sections only render when there's real content for them (see
-  the checklist below) rather than showing placeholder copy.
-- **Certificates** (`src/components/sections/Certificates.tsx`) — credentials,
-  shown as verified cards once added; shows an honest "coming soon" state
-  until then rather than inventing any.
+  detail view, nested inside the Work panel via `/work/<slug>`. Sections
+  only render when there's real content for them (see the checklist below)
+  rather than showing placeholder copy.
+- **CertificatesContent** (`src/components/sections/Certificates.tsx`) —
+  credentials, shown as verified cards once added; shows an honest "coming
+  soon" state until then rather than inventing any.
 - **Profile picker** (`src/components/profiles`) — a Netflix-"who's
   watching"-style screen shown once per session (after the intro, or on
   demand from the small grid icon in the nav): each "profile" is a
   destination (Projects / Certificates / About / Stack / Contact) instead of
-  a person, and picking one jumps straight there.
-- **About** (`src/components/sections/About.tsx`) — the editorial "Person
-  Behind the Code" section.
-- **Stack** (`src/components/sections/Stack.tsx`) — the interactive tech
-  constellation. Hovering/focusing a node highlights the projects it's
+  a person, and picking one opens that panel.
+- **AboutContent** (`src/components/sections/About.tsx`) — the editorial
+  "Person Behind the Code" panel.
+- **StackContent** (`src/components/sections/Stack.tsx`) — the interactive
+  tech constellation. Hovering/focusing a node highlights the projects it's
   actually been used in (from `content.ts`), rather than just listing skills.
-- **Final CTA** (`src/components/sections/FinalCTA.tsx`) — the closing
-  "Let's Build Something" section with the Fin. sign-off.
+- **ContactContent** (`src/components/sections/FinalCTA.tsx`) — the closing
+  "Let's Build Something" panel with the Fin. sign-off.
 
 All personal copy lives in **`src/data/content.ts`** — nothing else in the
 codebase hardcodes names, project text, or links.

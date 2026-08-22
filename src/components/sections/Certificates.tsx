@@ -12,11 +12,11 @@ function RibbonIcon() {
   )
 }
 
-export function Certificates() {
+export function CertificatesContent() {
   return (
-    <section id="certificates" className="relative overflow-hidden bg-void py-24 sm:py-32">
+    <div className="relative overflow-hidden px-6 py-12 sm:px-10 sm:py-16">
       <GridOverlay />
-      <div className="relative mx-auto max-w-[1600px] px-6 sm:px-10">
+      <div className="relative mx-auto max-w-[1600px]">
         <SectionHeading
           eyebrow="Credentials"
           title="Certificates"
@@ -76,6 +76,6 @@ export function Certificates() {
           </div>
         )}
       </div>
-    </section>
+    </div>
   )
 }

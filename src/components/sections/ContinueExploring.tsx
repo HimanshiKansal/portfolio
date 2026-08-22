@@ -1,26 +1,27 @@
 import { motion } from 'framer-motion'
-import { scrollToSection } from '../../lib/lenisStore'
+import type { SectionKey } from '../../lib/useAppRoute'
 
 interface Chapter {
   ep: string
   title: string
-  target: string
+  target: SectionKey
 }
 
 const chapters: Chapter[] = [
-  { ep: '01', title: 'Featured Projects', target: 'row-featured' },
-  { ep: '02', title: 'AI + Intelligence', target: 'row-ai' },
-  { ep: '03', title: 'Engineering', target: 'row-engineering' },
-  { ep: '04', title: 'Certificates', target: 'certificates' },
-  { ep: '05', title: 'About the Developer', target: 'about' },
-  { ep: '06', title: 'Tech Stack', target: 'stack' },
-  { ep: '07', title: "Let's Build Something", target: 'contact' },
+  { ep: '01', title: 'Certificates', target: 'certificates' },
+  { ep: '02', title: 'About the Developer', target: 'about' },
+  { ep: '03', title: 'Tech Stack', target: 'stack' },
+  { ep: '04', title: "Let's Build Something", target: 'contact' },
 ]
 
-/** A streaming-platform "continue watching" row — repurposed as a real, working table of contents for the page. */
-export function ContinueExploring() {
+interface ContinueExploringProps {
+  onNavigate: (section: SectionKey) => void
+}
+
+/** A streaming-platform "continue watching" row — repurposed as a quick way to jump to another panel. */
+export function ContinueExploring({ onNavigate }: ContinueExploringProps) {
   return (
-    <div className="py-10 sm:py-14">
+    <div className="py-6 sm:py-8">
       <p className="mb-5 px-6 font-body text-xs font-semibold tracking-[0.3em] text-violet uppercase sm:px-10">
         Continue Exploring
       </p>
@@ -29,7 +30,7 @@ export function ContinueExploring() {
         {chapters.map((c, i) => (
           <motion.button
             key={c.target}
-            onClick={() => scrollToSection(c.target)}
+            onClick={() => onNavigate(c.target)}
             data-cursor="link"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}

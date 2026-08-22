@@ -1,19 +1,21 @@
 import { projects } from '../../data/content'
+import type { SectionKey } from '../../lib/useAppRoute'
 import { ContinueExploring } from './ContinueExploring'
 import { ProjectRow } from './ProjectRow'
 import { SectionHeading } from '../ui/SectionHeading'
 
-interface WorkProps {
+interface WorkContentProps {
   onOpen: (slug: string) => void
+  onNavigate: (section: SectionKey) => void
 }
 
-export function Work({ onOpen }: WorkProps) {
+export function WorkContent({ onOpen, onNavigate }: WorkContentProps) {
   const aiProjects = projects.filter((p) => p.categories.includes('ai'))
   const engineeringProjects = projects.filter((p) => p.categories.includes('engineering'))
 
   return (
-    <section id="work" className="relative bg-void py-24 sm:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 sm:px-10">
+    <div className="relative">
+      <div className="mx-auto max-w-[1600px] px-6 pt-10 sm:px-10 sm:pt-14">
         <SectionHeading
           eyebrow="The Work"
           title="Selected Projects"
@@ -21,21 +23,13 @@ export function Work({ onOpen }: WorkProps) {
         />
       </div>
 
-      <div className="mt-16">
-        <ContinueExploring />
+      <div className="mt-14 pb-16">
+        <ContinueExploring onNavigate={onNavigate} />
 
-        <div id="row-featured">
-          <ProjectRow title="Featured Projects" eyebrow="Start Here" projects={projects} onOpen={onOpen} />
-        </div>
-
-        <div id="row-ai">
-          <ProjectRow title="AI + Intelligence" eyebrow="Applied Intelligence" projects={aiProjects} onOpen={onOpen} />
-        </div>
-
-        <div id="row-engineering">
-          <ProjectRow title="Engineering" eyebrow="Systems & Architecture" projects={engineeringProjects} onOpen={onOpen} />
-        </div>
+        <ProjectRow title="Featured Projects" eyebrow="Start Here" projects={projects} onOpen={onOpen} />
+        <ProjectRow title="AI + Intelligence" eyebrow="Applied Intelligence" projects={aiProjects} onOpen={onOpen} />
+        <ProjectRow title="Engineering" eyebrow="Systems & Architecture" projects={engineeringProjects} onOpen={onOpen} />
       </div>
-    </section>
+    </div>
   )
 }

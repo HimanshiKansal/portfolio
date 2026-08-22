@@ -2,10 +2,11 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { profiles } from '../../data/content'
 import { ProfileIconGlyph } from './ProfileIcons'
+import type { SectionKey } from '../../lib/useAppRoute'
 import { usePrefersReducedMotion } from '../../lib/useReducedMotion'
 
 interface ProfilePickerProps {
-  onSelect: (target: string) => void
+  onSelect: (target: SectionKey) => void
   onSkip: () => void
 }
 

@@ -7,6 +7,8 @@
  * than render placeholder / fabricated copy.
  */
 
+import type { SectionKey } from '../lib/useAppRoute'
+
 export const profile = {
   name: 'Himanshi Kansal',
   nameParts: ['HIMANSHI', 'KANSAL'],
@@ -316,7 +318,7 @@ export interface ProfileOption {
   id: string
   label: string
   description: string
-  target: string
+  target: SectionKey
   icon: ProfileIcon
 }
 

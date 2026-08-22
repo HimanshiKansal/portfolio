@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { nav } from '../../data/content'
-import { scrollToSection } from '../../lib/lenisStore'
-import { useActiveSection } from '../../lib/useActiveSection'
+import type { SectionKey } from '../../lib/useAppRoute'
+import { useBodyScrollLock } from '../../lib/useBodyScrollLock'
 import { MobileMenu } from './MobileMenu'
 
-const SECTION_IDS = nav.map((n) => n.href)
-
 interface NavProps {
+  activeSection: SectionKey | null
+  onOpenSection: (section: SectionKey) => void
+  onGoHome: () => void
   onOpenProfiles: () => void
 }
 
-export function Nav({ onOpenProfiles }: NavProps) {
+export function Nav({ activeSection, onOpenSection, onGoHome, onOpenProfiles }: NavProps) {
   const [solid, setSolid] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const active = useActiveSection(SECTION_IDS)
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 60)
@@ -23,12 +23,12 @@ export function Nav({ onOpenProfiles }: NavProps) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
+  useBodyScrollLock(menuOpen)
+
+  function goTo(href: string) {
+    if (href === 'home') onGoHome()
+    else onOpenSection(href as SectionKey)
+  }
 
   return (
     <>
@@ -37,17 +37,17 @@ export function Nav({ onOpenProfiles }: NavProps) {
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
         className={`fixed inset-x-0 top-0 z-[120] transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          solid || menuOpen
+          solid || menuOpen || activeSection
             ? 'border-b border-line bg-void/80 backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 sm:px-10">
           <button
-            onClick={() => scrollToSection('home')}
+            onClick={onGoHome}
             data-cursor="link"
             className="font-display text-lg font-semibold tracking-[0.05em] text-off-white"
-            aria-label="Back to top"
+            aria-label="Back to home"
           >
             HK
           </button>
@@ -57,14 +57,16 @@ export function Nav({ onOpenProfiles }: NavProps) {
               <button
                 key={item.href}
                 data-cursor="link"
-                onClick={() => scrollToSection(item.href)}
+                onClick={() => goTo(item.href)}
                 className="group relative py-1 font-body text-xs font-semibold tracking-[0.2em] uppercase text-mist transition-colors hover:text-off-white"
-                aria-current={active === item.href ? 'true' : undefined}
+                aria-current={
+                  item.href === 'home' ? (activeSection === null ? 'true' : undefined) : item.href === activeSection ? 'true' : undefined
+                }
               >
                 {item.label}
                 <span
                   className={`absolute -bottom-0.5 left-0 h-px bg-off-white transition-all duration-300 ${
-                    active === item.href ? 'w-full' : 'w-0 group-hover:w-full'
+                    (item.href === 'home' ? activeSection === null : item.href === activeSection) ? 'w-full' : 'w-0 group-hover:w-full'
                   }`}
                 />
               </button>
@@ -110,7 +112,15 @@ export function Nav({ onOpenProfiles }: NavProps) {
       </motion.header>
 
       <div id="mobile-menu">
-        <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} active={active} />
+        <MobileMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          active={activeSection}
+          onNavigate={(href) => {
+            goTo(href)
+            setMenuOpen(false)
+          }}
+        />
       </div>
     </>
   )

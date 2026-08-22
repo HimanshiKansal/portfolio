@@ -26,7 +26,7 @@ const PROJECT_ANCHORS: { slug: string; label: string; x: number }[] = [
 
 const PROJECT_Y = 88
 
-export function Stack() {
+export function StackContent() {
   const [activeId, setActiveId] = useState<string | null>(null)
   const reducedMotion = usePrefersReducedMotion()
 
@@ -34,8 +34,8 @@ export function Stack() {
   const connected = activeNode?.projects ?? []
 
   return (
-    <section id="stack" className="relative bg-void py-24 sm:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 sm:px-10">
+    <div className="relative px-6 py-12 sm:px-10 sm:py-16">
+      <div className="mx-auto max-w-[1600px]">
         <SectionHeading
           eyebrow="The Toolkit"
           title="Technology, as Evidence"
@@ -155,6 +155,6 @@ export function Stack() {
             : 'Hover, focus, or tap any node to explore the connection.'}
         </p>
       </div>
-    </section>
+    </div>
   )
 }

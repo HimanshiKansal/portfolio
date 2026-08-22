@@ -5,6 +5,7 @@ import { stack } from '../../data/content'
 import { AuroraBackground } from '../effects/AuroraBackground'
 import { MagneticButton } from '../ui/MagneticButton'
 import { TextReveal } from '../ui/TextReveal'
+import { useBodyScrollLock } from '../../lib/useBodyScrollLock'
 
 interface CaseStudyProps {
   project: Project
@@ -35,11 +36,11 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
   const scrollerRef = useRef<HTMLDivElement | null>(null)
   const closeBtnRef = useRef<HTMLButtonElement | null>(null)
   const cs = project.caseStudy
+  useBodyScrollLock(true)
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null
     closeBtnRef.current?.focus()
-    document.body.style.overflow = 'hidden'
 
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose()
@@ -47,7 +48,6 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
     window.addEventListener('keydown', onKey)
 
     return () => {
-      document.body.style.overflow = ''
       window.removeEventListener('keydown', onKey)
       previouslyFocused?.focus()
     }

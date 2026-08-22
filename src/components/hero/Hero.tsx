@@ -5,15 +5,15 @@ import { GridOverlay } from '../effects/GridOverlay'
 import { TextReveal } from '../ui/TextReveal'
 import { MagneticButton } from '../ui/MagneticButton'
 import { profile } from '../../data/content'
-import { scrollToSection } from '../../lib/lenisStore'
 import { ensureGsap } from '../../lib/gsapSetup'
 import { usePrefersReducedMotion } from '../../lib/useReducedMotion'
 
 interface HeroProps {
   onPlayIntro: () => void
+  onExploreWork: () => void
 }
 
-export function Hero({ onPlayIntro }: HeroProps) {
+export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const bgLayerRef = useRef<HTMLDivElement | null>(null)
   const midLayerRef = useRef<HTMLDivElement | null>(null)
@@ -140,7 +140,7 @@ export function Hero({ onPlayIntro }: HeroProps) {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 1.75 }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
-          <MagneticButton onClick={() => scrollToSection('work')} cursor="link">
+          <MagneticButton onClick={onExploreWork} cursor="link">
             Explore My Work
           </MagneticButton>
           <MagneticButton variant="ghost" onClick={onPlayIntro} cursor="view">
@@ -149,19 +149,6 @@ export function Hero({ onPlayIntro }: HeroProps) {
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 2.2 }}
-        className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex"
-      >
-        <span className="font-body text-[10px] font-semibold tracking-[0.3em] text-smoke uppercase">Scroll</span>
-        <motion.span
-          animate={reducedMotion ? undefined : { y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="h-10 w-px bg-gradient-to-b from-smoke to-transparent"
-        />
-      </motion.div>
     </section>
   )
 }
