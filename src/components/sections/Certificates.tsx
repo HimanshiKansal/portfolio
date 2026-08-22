@@ -29,7 +29,7 @@ export function CertificatesContent() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-16 flex flex-col items-start gap-4 rounded-2xl border border-line bg-charcoal px-8 py-12 text-mist sm:items-center sm:text-center"
+            className="mt-16 flex flex-col items-start gap-4 rounded-2xl border border-line bg-void-2 px-8 py-12 text-mist sm:items-center sm:text-center"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-violet">
               <RibbonIcon />
@@ -45,7 +45,7 @@ export function CertificatesContent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: i * 0.06 }}
-                className="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-charcoal p-6 transition-colors hover:border-violet/50"
+                className="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-void-2 p-6 transition-colors hover:border-violet/50"
               >
                 <div>
                   <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-line text-violet">

@@ -42,11 +42,11 @@ export function StackContent() {
           description="Hover or focus a node to see it activate — this maps to real, hands-on experience rather than a list of buzzwords."
         />
 
-        <div className="relative mt-16 aspect-[16/12] w-full overflow-hidden rounded-2xl border border-line bg-charcoal sm:aspect-[16/9]">
-          <GridOverlay fade={false} opacity={0.08} />
+        <div className="relative mt-16 aspect-[16/12] w-full overflow-hidden rounded-2xl border border-line-dark bg-charcoal sm:aspect-[16/9]">
+          <GridOverlay fade={false} opacity={0.07} color="var(--color-paper)" />
           <div
             className="pointer-events-none absolute inset-0 opacity-40"
-            style={{ background: 'radial-gradient(50% 50% at 50% 40%, rgba(139,124,246,0.12), transparent 70%)' }}
+            style={{ background: 'radial-gradient(50% 50% at 50% 40%, rgba(124,106,239,0.16), transparent 70%)' }}
           />
 
           {/* connection lines */}
@@ -75,8 +75,8 @@ export function StackContent() {
             })}
             <defs>
               <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#8b7cf6" />
-                <stop offset="100%" stopColor="#74d6e8" />
+                <stop offset="0%" stopColor="#7c6aef" />
+                <stop offset="100%" stopColor="#2f8fc4" />
               </linearGradient>
             </defs>
           </svg>
@@ -113,9 +113,9 @@ export function StackContent() {
                     opacity: isDimmed ? 0.35 : 1,
                   }}
                   transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                  className={`flex items-center justify-center rounded-full border font-body font-semibold text-off-white backdrop-blur-sm ${
+                  className={`flex items-center justify-center rounded-full border font-body font-semibold text-paper backdrop-blur-sm ${
                     pos.big ? 'h-20 w-20 text-sm sm:h-24 sm:w-24 sm:text-base' : 'h-14 w-14 text-[11px] sm:h-16 sm:w-16 sm:text-xs'
-                  } ${isActive ? 'border-violet bg-violet/15 shadow-[0_0_30px_rgba(139,124,246,0.35)]' : 'border-line bg-void/60'}`}
+                  } ${isActive ? 'border-violet bg-violet/20 shadow-[0_0_30px_rgba(124,106,239,0.4)]' : 'border-line-dark bg-charcoal-2/70'}`}
                 >
                   {node.label}
                 </motion.div>
@@ -134,11 +134,11 @@ export function StackContent() {
               >
                 <motion.span
                   animate={{
-                    borderColor: isConnected ? '#8b7cf6' : '#2a2a31',
-                    color: isConnected ? '#f3f2ee' : '#8f8f9a',
+                    borderColor: isConnected ? '#7c6aef' : '#38383f',
+                    color: isConnected ? '#f3f2ee' : '#8b8a92',
                     opacity: activeId && !isConnected ? 0.4 : 1,
                   }}
-                  className="block whitespace-nowrap rounded-full border bg-void/70 px-3 py-1.5 font-body text-[10px] font-semibold tracking-wide sm:px-4 sm:text-xs"
+                  className="block whitespace-nowrap rounded-full border bg-charcoal-2/80 px-3 py-1.5 font-body text-[10px] font-semibold tracking-wide sm:px-4 sm:text-xs"
                 >
                   {anchor.label}
                 </motion.span>

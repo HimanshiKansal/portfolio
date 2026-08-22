@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import type { Project } from '../../data/content'
 import { stack } from '../../data/content'
 import { AuroraBackground } from '../effects/AuroraBackground'
+import { hexToRgba } from '../../lib/color'
 
 interface ProjectCardProps {
   project: Project
@@ -13,44 +14,38 @@ function techLabel(id: string) {
   return stack.find((s) => s.id === id)?.label ?? id
 }
 
-function hexToRgba(hex: string, alpha: number) {
-  const value = parseInt(hex.replace('#', ''), 16)
-  const r = (value >> 16) & 255
-  const g = (value >> 8) & 255
-  const b = value & 255
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`
-}
-
 /**
  * Streaming-card shell around a light "browser window" mockup — the closest
  * an original, non-invented visual can get to a genuine product screenshot,
- * rather than a full-bleed abstract gradient pretending to be one.
+ * rather than a full-bleed abstract gradient pretending to be one. The
+ * frame stays a deliberate dark-contrast surface against the site's light
+ * pages, so its text uses the `paper` (light) token, not `off-white`.
  */
 export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
-  const glow = hexToRgba(project.accent[0], 0.4)
-  const glowBorder = hexToRgba(project.accent[0], 0.55)
+  const glow = hexToRgba(project.accent[0], 0.35)
+  const glowBorder = hexToRgba(project.accent[0], 0.6)
 
   return (
     <motion.button
       onClick={() => onOpen(project.slug)}
       data-cursor="view"
-      initial={{ opacity: 0, y: 30, boxShadow: '0px 0px 0px 0px rgba(0,0,0,0)', borderColor: '#2a2a31' }}
+      initial={{ opacity: 0, y: 30, boxShadow: '0px 0px 0px 0px rgba(0,0,0,0)', borderColor: '#38383f' }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: (index % 6) * 0.06 }}
-      whileHover={{ scale: 1.02, boxShadow: `0px 28px 64px -16px ${glow}`, borderColor: glowBorder }}
+      whileHover={{ scale: 1.015, boxShadow: `0px 24px 56px -18px ${glow}`, borderColor: glowBorder }}
       whileTap={{ scale: 0.99 }}
-      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-charcoal p-2.5 text-left sm:p-3"
+      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-line-dark bg-charcoal p-2.5 text-left sm:p-3"
       aria-label={`View case study — ${project.title}`}
     >
       {/* browser chrome */}
       <div className="mb-2.5 flex items-center gap-2 px-1.5 sm:mb-3">
         <span className="flex gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-smoke" />
-          <span className="h-2 w-2 rounded-full bg-smoke" />
-          <span className="h-2 w-2 rounded-full bg-smoke" />
+          <span className="h-2 w-2 rounded-full bg-paper/25" />
+          <span className="h-2 w-2 rounded-full bg-paper/25" />
+          <span className="h-2 w-2 rounded-full bg-paper/25" />
         </span>
-        <span className="h-4 flex-1 rounded-full bg-void/50" />
+        <span className="h-4 flex-1 rounded-full bg-paper/10" />
       </div>
 
       {/* the "screen" — a genuine light-mode mockup instead of an abstract dark banner */}
@@ -73,9 +68,9 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
           </p>
         )}
 
-        <h3 className="font-display text-xl font-medium leading-tight text-off-white sm:text-2xl">{project.title}</h3>
+        <h3 className="font-display text-xl font-medium leading-tight text-paper sm:text-2xl">{project.title}</h3>
 
-        {project.tagline && <p className="font-body text-sm text-fog">{project.tagline}</p>}
+        {project.tagline && <p className="font-body text-sm text-paper/70">{project.tagline}</p>}
 
         <div className="mt-1 hidden max-h-0 flex-col gap-3 overflow-hidden opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:max-h-40 group-hover:opacity-100 group-focus:max-h-40 group-focus:opacity-100 md:flex">
           {project.tech.length > 0 && (
@@ -83,7 +78,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
               {project.tech.map((id) => (
                 <span
                   key={id}
-                  className="rounded-full border border-line px-2.5 py-1 font-body text-[10px] font-medium tracking-wide text-mist"
+                  className="rounded-full border border-line-dark px-2.5 py-1 font-body text-[10px] font-medium tracking-wide text-paper/60"
                 >
                   {techLabel(id)}
                 </span>
@@ -91,16 +86,16 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
             </div>
           )}
 
-          <span className="inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.2em] text-off-white uppercase">
-            View Project
+          <span className="inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.2em] text-paper uppercase">
+            View Case Study
             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
               <path d="M1 5h11.5M8 1l4.5 4L8 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
         </div>
 
-        <span className="mt-1 inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.2em] text-mist uppercase md:hidden">
-          View Project
+        <span className="mt-1 inline-flex items-center gap-2 font-body text-xs font-semibold tracking-[0.2em] text-paper/60 uppercase md:hidden">
+          View Case Study
           <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
             <path d="M1 5h11.5M8 1l4.5 4L8 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

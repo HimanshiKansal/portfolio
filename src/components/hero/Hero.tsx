@@ -4,7 +4,7 @@ import { ParticleField } from '../effects/ParticleField'
 import { GridOverlay } from '../effects/GridOverlay'
 import { TextReveal } from '../ui/TextReveal'
 import { MagneticButton } from '../ui/MagneticButton'
-import { profile } from '../../data/content'
+import { profile, stack } from '../../data/content'
 import { ensureGsap } from '../../lib/gsapSetup'
 import { usePrefersReducedMotion } from '../../lib/useReducedMotion'
 
@@ -12,6 +12,9 @@ interface HeroProps {
   onPlayIntro: () => void
   onExploreWork: () => void
 }
+
+const EASE = [0.16, 1, 0.3, 1] as const
+const BADGE_TECH = ['python', 'react', 'aiml'] as const
 
 export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
@@ -33,24 +36,14 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
       if (cancelled || !sectionRef.current) return
       ctx = gsap.context(() => {
         gsap.to(bgLayerRef.current, {
-          yPercent: 22,
+          yPercent: 16,
           ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
+          scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom top', scrub: 0.6 },
         })
         gsap.to(midLayerRef.current, {
-          yPercent: 10,
+          yPercent: 8,
           ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
+          scrollTrigger: { trigger: sectionRef.current, start: 'top top', end: 'bottom top', scrub: 0.6 },
         })
       }, sectionRef)
     })
@@ -64,9 +57,11 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
   function onPointerMove(e: React.PointerEvent) {
     if (reducedMotion) return
     const { innerWidth, innerHeight } = window
-    mx.set(((e.clientX - innerWidth / 2) / innerWidth) * 18)
-    my.set(((e.clientY - innerHeight / 2) / innerHeight) * 18)
+    mx.set(((e.clientX - innerWidth / 2) / innerWidth) * 14)
+    my.set(((e.clientY - innerHeight / 2) / innerHeight) * 14)
   }
+
+  const techLabel = (id: string) => stack.find((s) => s.id === id)?.label ?? id
 
   return (
     <section
@@ -76,13 +71,13 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-void px-6 pt-24 sm:px-10"
     >
       {/* depth layer 0 — architectural grid, furthest back */}
-      <GridOverlay className="z-0" />
+      <GridOverlay className="z-0" opacity={0.045} />
 
       {/* depth layer 1 — far ambient glow, slow parallax */}
       <div ref={bgLayerRef} className="pointer-events-none absolute inset-0">
         <div
-          className="absolute left-1/2 top-1/3 h-[60vw] w-[60vw] max-h-[700px] max-w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-[110px]"
-          style={{ background: 'radial-gradient(circle, #5c4fc4, transparent 70%)' }}
+          className="absolute left-1/2 top-1/3 h-[55vw] w-[55vw] max-h-[640px] max-w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[120px]"
+          style={{ background: 'radial-gradient(circle, #7c6aef, transparent 70%)' }}
         />
       </div>
 
@@ -92,52 +87,79 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
         style={{ x: springX, y: springY }}
         className="pointer-events-none absolute inset-0"
       >
-        <ParticleField className="h-full w-full opacity-60" />
+        <ParticleField className="h-full w-full opacity-30" />
       </motion.div>
 
-      {/* vignette — frames the shot, keeps focus centered */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 75% 70% at 50% 45%, transparent 45%, rgba(8,8,10,0.75) 100%)' }}
-      />
-
       <div className="relative z-10 mx-auto w-full max-w-[1600px]">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-          className="mb-6 font-body text-xs font-semibold tracking-[0.35em] text-mist uppercase"
-        >
-          Portfolio &mdash; {profile.role}
-        </motion.p>
+        <div className="overflow-hidden">
+          <motion.p
+            initial={{ y: '100%', opacity: 0 }}
+            animate={{ y: '0%', opacity: 1 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
+            className="mb-5 font-body text-base text-mist sm:text-lg"
+          >
+            Hi, I&rsquo;m Himanshi.
+          </motion.p>
+        </div>
 
         <h1 className="font-display text-[15vw] font-medium leading-[0.92] tracking-[-0.02em] text-off-white sm:text-[9vw] lg:text-[7.2vw]">
           <TextReveal text={profile.nameParts.join(' ')} delay={0.55} />
         </h1>
 
-        <div className="mt-3 sm:mt-4">
-          <TextReveal
-            as="h2"
-            text={profile.role}
-            delay={1.05}
-            className="font-display text-[7vw] font-medium leading-[0.95] tracking-[-0.02em] text-mist sm:text-[4vw] lg:text-[2.6vw]"
-          />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: EASE, delay: 1.05 }}
+          className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:mt-5"
+        >
+          {profile.roleTags.map((tag, i) => (
+            <span key={tag} className="flex items-center gap-2.5">
+              {i > 0 && <span className="h-1 w-1 rounded-full bg-violet" />}
+              <span className="font-body text-sm font-medium tracking-wide text-mist sm:text-base">{tag}</span>
+            </span>
+          ))}
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 1.5 }}
-          className="mt-8 max-w-xl text-balance font-body text-base text-fog sm:text-lg"
+          transition={{ duration: 0.7, ease: EASE, delay: 1.3 }}
+          className="mt-7 max-w-xl text-balance font-body text-base text-fog sm:text-lg"
         >
           {profile.positioning}
         </motion.p>
 
         <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: EASE, delay: 1.5 }}
+          className="mt-6 flex flex-wrap items-center gap-3"
+        >
+          {profile.currentlyBuilding && (
+            <span className="flex items-center gap-2 rounded-full border border-line bg-void-2 px-3.5 py-1.5">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-violet" />
+              </span>
+              <span className="font-body text-[11px] font-semibold tracking-wide text-off-white">
+                Currently building {profile.currentlyBuilding}
+              </span>
+            </span>
+          )}
+          {BADGE_TECH.map((id) => (
+            <span
+              key={id}
+              className="rounded-full border border-line px-3 py-1.5 font-body text-[11px] font-medium tracking-wide text-mist"
+            >
+              {techLabel(id)}
+            </span>
+          ))}
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 1.75 }}
+          transition={{ duration: 0.7, ease: EASE, delay: 1.7 }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
           <MagneticButton onClick={onExploreWork} cursor="link">
@@ -149,6 +171,15 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
         </motion.div>
       </div>
 
+      {/* a small, hand-set-feeling annotation — restrained, not a sticker wall */}
+      <motion.span
+        initial={{ opacity: 0, rotate: -6, scale: 0.9 }}
+        animate={{ opacity: 1, rotate: -4, scale: 1 }}
+        transition={{ duration: 0.6, ease: EASE, delay: 2 }}
+        className="pointer-events-none absolute right-6 top-24 hidden rounded-full border border-line bg-void-2 px-4 py-1.5 font-body text-[11px] font-medium tracking-[0.15em] text-mist sm:right-10 sm:block"
+      >
+        Portfolio — 2026
+      </motion.span>
     </section>
   )
 }

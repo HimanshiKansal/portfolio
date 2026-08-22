@@ -14,6 +14,8 @@ export const profile = {
   nameParts: ['HIMANSHI', 'KANSAL'],
   role: 'Software Developer',
   tagline: 'A Developer. A Builder. A Problem Solver.',
+  roleTags: ['Software Developer', 'AI Builder', 'Creative Technologist'],
+  currentlyBuilding: 'TrustBuy AI',
   positioning:
     'Building intelligent products at the intersection of software, AI and thoughtful design.',
   email: 'himamshikansal80@gmail.com',
@@ -316,12 +318,12 @@ export const stack: StackNode[] = [
 ]
 
 export const nav = [
-  { label: 'Home', href: 'home' },
-  { label: 'Work', href: 'work' },
-  { label: 'Certificates', href: 'certificates' },
-  { label: 'About', href: 'about' },
-  { label: 'Stack', href: 'stack' },
-  { label: 'Contact', href: 'contact' },
+  { label: 'Home', href: 'home', num: '00' },
+  { label: 'Work', href: 'work', num: '01' },
+  { label: 'Certificates', href: 'certificates', num: '02' },
+  { label: 'About', href: 'about', num: '03' },
+  { label: 'Stack', href: 'stack', num: '04' },
+  { label: 'Contact', href: 'contact', num: '05' },
 ] as const
 
 export type ProfileIcon = 'projects' | 'certificates' | 'about' | 'stack' | 'contact'
@@ -332,13 +334,14 @@ export interface ProfileOption {
   description: string
   target: SectionKey
   icon: ProfileIcon
+  accent: string
 }
 
-/** Netflix-style "choose a profile" tiles — each one is a destination, not a person. */
+/** The entry screen's destination tiles — each one is a place in the portfolio, not a person. */
 export const profiles: ProfileOption[] = [
-  { id: 'projects', label: 'Projects', description: 'See the work', target: 'work', icon: 'projects' },
-  { id: 'certificates', label: 'Certificates', description: 'Credentials & training', target: 'certificates', icon: 'certificates' },
-  { id: 'about', label: 'About', description: 'The person behind it', target: 'about', icon: 'about' },
-  { id: 'stack', label: 'Stack', description: 'Tools & technologies', target: 'stack', icon: 'stack' },
-  { id: 'contact', label: 'Contact', description: "Let's talk", target: 'contact', icon: 'contact' },
+  { id: 'projects', label: 'Projects', description: 'See the work', target: 'work', icon: 'projects', accent: '#7c6aef' },
+  { id: 'certificates', label: 'Certificates', description: 'Credentials & training', target: 'certificates', icon: 'certificates', accent: '#e0728a' },
+  { id: 'about', label: 'About', description: 'The person behind it', target: 'about', icon: 'about', accent: '#2f8fc4' },
+  { id: 'stack', label: 'Stack', description: 'Tools & technologies', target: 'stack', icon: 'stack', accent: '#9b87f5' },
+  { id: 'contact', label: 'Contact', description: "Let's talk", target: 'contact', icon: 'contact', accent: '#c77da6' },
 ]

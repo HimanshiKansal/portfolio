@@ -89,7 +89,7 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
           <div className="absolute inset-0">
             <AuroraBackground colors={project.accent} variant={index} />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-void/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-charcoal/15" />
 
           <div className="relative flex h-full flex-col justify-end px-6 pb-14 sm:px-10 lg:px-16">
             {project.categories.length > 0 && (
@@ -97,21 +97,23 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
                 {project.categories.join(' / ')}
               </p>
             )}
-            <h1 className="max-w-4xl text-balance font-display text-5xl font-medium leading-[0.98] tracking-[-0.02em] text-off-white sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl text-balance font-display text-5xl font-medium leading-[0.98] tracking-[-0.02em] text-paper sm:text-6xl lg:text-7xl">
               <TextReveal text={project.title} stagger={0.06} />
             </h1>
             {project.tagline && (
-              <p className="mt-5 max-w-xl text-balance font-body text-base text-fog sm:text-lg">{project.tagline}</p>
+              <p className="mt-5 max-w-xl text-balance font-body text-base text-paper/75 sm:text-lg">{project.tagline}</p>
             )}
           </div>
         </motion.div>
 
-        {/* nav bar over hero */}
+        {/* nav bar over hero — stays pinned while scrolling past both the dark
+            hero image and the light body below, so it keeps its own
+            dark-glass treatment throughout rather than trying to adapt */}
         <div className="fixed inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-5 sm:px-10">
           <button
             onClick={onClose}
             data-cursor="link"
-            className="flex items-center gap-2 rounded-full border border-line bg-void/60 px-4 py-2 font-body text-xs font-semibold tracking-[0.15em] text-off-white uppercase backdrop-blur-md transition-colors hover:border-off-white"
+            className="flex items-center gap-2 rounded-full border border-line-dark bg-charcoal/60 px-4 py-2 font-body text-xs font-semibold tracking-[0.15em] text-paper uppercase backdrop-blur-md transition-colors hover:border-paper/50"
           >
             <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true">
               <path d="M9 4H1M1 4l3-3M1 4l3 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -123,7 +125,7 @@ export function CaseStudy({ project, index, onClose }: CaseStudyProps) {
             onClick={onClose}
             data-cursor="link"
             aria-label="Close case study"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-void/60 text-off-white backdrop-blur-md transition-colors hover:border-off-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line-dark bg-charcoal/60 text-paper backdrop-blur-md transition-colors hover:border-paper/50"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />

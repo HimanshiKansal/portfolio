@@ -7,15 +7,15 @@ interface Particle {
   r: number
   vx: number
   vy: number
-  hue: 'ice' | 'violet' | 'white'
+  hue: 'ice' | 'violet' | 'ink'
   o: number
   oDir: number
 }
 
 const COLORS: Record<Particle['hue'], string> = {
-  ice: '116, 214, 232',
-  violet: '139, 124, 246',
-  white: '243, 242, 238',
+  ice: '47, 143, 196',
+  violet: '124, 106, 239',
+  ink: '24, 24, 27',
 }
 
 /**
@@ -56,7 +56,7 @@ export function ParticleField({ className = '' }: { className?: string }) {
     }
 
     function spawn(): Particle {
-      const hues: Particle['hue'][] = ['white', 'white', 'ice', 'violet']
+      const hues: Particle['hue'][] = ['ink', 'ink', 'ice', 'violet']
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -64,7 +64,7 @@ export function ParticleField({ className = '' }: { className?: string }) {
         vx: (Math.random() - 0.5) * 0.06,
         vy: -Math.random() * 0.12 - 0.02,
         hue: hues[Math.floor(Math.random() * hues.length)],
-        o: Math.random() * 0.4 + 0.1,
+        o: Math.random() * 0.28 + 0.06,
         oDir: Math.random() > 0.5 ? 1 : -1,
       }
     }

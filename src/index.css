@@ -1,20 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* ---- palette : near-black / charcoal / off-white / soft gray + violet & ice accents ---- */
-  --color-void: #08080a;
-  --color-void-2: #0c0c0f;
-  --color-charcoal: #141418;
-  --color-charcoal-2: #1c1c22;
-  --color-line: #2a2a31;
-  --color-off-white: #f3f2ee;
-  --color-fog: #c8c7d1;
-  --color-mist: #8f8f9a;
-  --color-smoke: #57575f;
-  --color-violet: #8b7cf6;
-  --color-violet-dim: #5c4fc4;
-  --color-ice: #74d6e8;
-  --color-ice-dim: #4a8fa3;
+  /* ---- palette : light editorial — warm ivory surfaces, dark ink text, restrained accents ----
+     Token NAMES carry over from the original dark theme (off-white, void, charcoal, mist...)
+     but their ROLES stay the same even though the VALUES flipped: `void` is still "the base
+     page surface" (now ivory, was near-black), `off-white` is still "the primary foreground
+     text/element color" (now dark ink, was literal off-white). `charcoal` stays a deliberately
+     DARK surface — used sparingly for contrast pockets (project card frames, the tech
+     constellation) — text placed on those uses the `paper` token below, not `off-white`. */
+  --color-void: #f7f6f2;
+  --color-void-2: #f1efe9;
+  --color-charcoal: #18181b;
+  --color-charcoal-2: #232327;
+  --color-line: #ddd9d0;
+  --color-line-dark: #38383f;
+  --color-off-white: #18181b;
+  --color-fog: #48474e;
+  --color-mist: #6c6b73;
+  --color-smoke: #a19fa6;
+  --color-paper: #f3f2ee;
+  --color-violet: #7c6aef;
+  --color-violet-dim: #5b49c9;
+  --color-ice: #2f8fc4;
+  --color-ice-dim: #23709d;
+  --color-coral: #e0728a;
 
   --font-display: 'Bricolage Grotesque', 'Georgia', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -34,7 +43,7 @@
 
   html {
     background: var(--color-void);
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: auto;
   }
 
@@ -61,7 +70,7 @@
 
   ::selection {
     background: var(--color-violet);
-    color: var(--color-void);
+    color: var(--color-paper);
   }
 
   a, button {
@@ -84,12 +93,12 @@
     background: var(--color-void);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-charcoal-2);
+    background: var(--color-line);
     border-radius: 999px;
     border: 2px solid var(--color-void);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-line);
+    background: var(--color-mist);
   }
 
   /* keyboard-focus visibility, never suppressed */

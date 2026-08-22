@@ -18,12 +18,12 @@ interface ContinueExploringProps {
   onNavigate: (section: SectionKey) => void
 }
 
-/** A streaming-platform "continue watching" row — repurposed as a quick way to jump to another panel. */
+/** A quick way to jump straight to another panel without closing this one first. */
 export function ContinueExploring({ onNavigate }: ContinueExploringProps) {
   return (
     <div className="py-6 sm:py-8">
       <p className="mb-5 px-6 font-body text-xs font-semibold tracking-[0.3em] text-violet uppercase sm:px-10">
-        Continue Exploring
+        More to Explore
       </p>
 
       <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-6 pb-2 sm:px-10">
@@ -37,7 +37,7 @@ export function ContinueExploring({ onNavigate }: ContinueExploringProps) {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: i * 0.05 }}
             whileHover={{ y: -3 }}
-            className="group relative flex w-[240px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-line bg-charcoal px-5 py-5 text-left transition-colors hover:border-violet/60 sm:w-[260px]"
+            className="group relative flex w-[240px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-xl border border-line bg-void-2 px-5 py-5 text-left transition-colors hover:border-violet/50 sm:w-[260px]"
           >
             <span className="font-display text-3xl font-medium text-line transition-colors group-hover:text-violet">
               {c.ep}

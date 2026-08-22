@@ -26,7 +26,7 @@ export function AuroraBackground({ colors, variant = 0, className = '', tone = '
 
   if (tone === 'light') {
     return (
-      <div className={`pointer-events-none absolute inset-0 overflow-hidden bg-off-white ${className}`}>
+      <div className={`pointer-events-none absolute inset-0 overflow-hidden bg-paper ${className}`}>
         <div
           className="absolute h-[75%] w-[75%] rounded-full opacity-30 blur-[60px]"
           style={{ background: a, ...p1 }}
@@ -64,7 +64,7 @@ export function AuroraBackground({ colors, variant = 0, className = '', tone = '
             'repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px)',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-void" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-charcoal" />
     </div>
   )
 }

@@ -45,7 +45,7 @@ export function SpotlightGlow() {
       className="pointer-events-none fixed inset-0 z-[6] hidden sm:block"
       style={{
         background:
-          'radial-gradient(560px circle at var(--spot-x, 50vw) var(--spot-y, 30vh), rgba(139,124,246,0.06), transparent 60%)',
+          'radial-gradient(520px circle at var(--spot-x, 50vw) var(--spot-y, 30vh), rgba(124,106,239,0.05), transparent 60%)',
       }}
     />
   )

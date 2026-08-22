@@ -1,6 +1,6 @@
 # Himanshi Kansal — Portfolio
 
-A cinematic, streaming-platform-inspired portfolio. Built as a real production
+A cinematic, editorial personal portfolio. Built as a real production
 frontend — Vite + React 19 + TypeScript, Tailwind CSS v4, Framer Motion, GSAP
 (ScrollTrigger), and Lenis for smooth scroll.
 
@@ -16,6 +16,63 @@ npm run build    # production build to dist/
 npm run preview  # serve the production build locally
 npm run lint      # oxlint
 ```
+
+## Visual refinement pass — light editorial palette
+
+The site flipped from a near-black theme to a warm-ivory one, plus a bug fix
+and some copy changes:
+
+- **The intro→profile-picker flash is fixed.** The old bug: `Intro` faded
+  its own opaque backdrop to transparent as part of its *own* internal exit
+  animation, then called `onComplete` ~700ms later. During that fade the
+  homepage was visible underneath (nothing else was covering it yet), for a
+  brief but real flash before the profile picker mounted. The fix: neither
+  `Intro`'s nor `ProfilePicker`'s outer shell animates opacity on entrance —
+  they're solid ivory the instant they mount and stay solid until removed.
+  Only inner content (text, tiles) animates. `ProfilePicker` still fades out
+  gracefully on exit — that's safe because it's revealing the
+  already-correct homepage, not covering a gap. Verified by polling
+  `getComputedStyle(...).opacity` on both elements every 40ms through a full
+  intro→profiles transition — `Intro` stays at `"1"` the entire time it's
+  mounted, then goes straight to removed (never a fractional in-between),
+  and `ProfilePicker` reads `"1"` from its very first frame.
+- **Intro is ~2s now** (was ~5s), and "Now Streaming" → "Welcome In";
+  "Continue Exploring" → "More to Explore" — less streaming-platform, more
+  personal. `Intro`'s own `ParticleField` was dropped (Hero already has one;
+  redundant on a ~2s screen).
+- **Palette**: `src/index.css`'s `@theme` tokens flipped from near-black to
+  warm ivory (`#f7f6f2` / `#f1efe9`) surfaces with dark-ink (`#18181b`) text,
+  a light-gray border, and the same violet/ice accent family retuned for
+  contrast on a light ground, plus a new `coral` accent used sparingly
+  (final-section tint, profile-picker tile). Token **names** didn't change
+  (`void`, `off-white`, `charcoal`, `line`, `mist`...) — only their values —
+  to avoid a risky mass rename; see the comment at the top of the `@theme`
+  block for what each one means now.
+- A few surfaces stay deliberately dark for contrast (`bg-charcoal`) rather
+  than going all-light: project cards' browser-chrome frame and the tech
+  constellation panel. Text inside those uses the new `paper` token (a
+  literal light color) instead of `off-white`, since `off-white` is now dark
+  ink and would be invisible on a dark surface — this exact bug existed in
+  `AuroraBackground`'s "light" screenshot-mockup tone (`bg-off-white`) and
+  the case-study hero's bottom fade (`to-void`) until this pass; both fixed.
+- `ParticleField`'s dust was mostly near-white specks tuned for a dark
+  background — invisible on ivory. Replaced with mostly dark-ink flecks
+  (occasional violet/ice) at lower opacity.
+- Hero gained a personal composition: "Hi, I'm Himanshi." kicker, role tags
+  (`profile.roleTags`), a "Currently building — TrustBuy AI" status pill
+  (`profile.currentlyBuilding`), three tech badges, and a small rotated
+  "Portfolio — 2026" annotation. The old dark corner vignette (hardcoded
+  near-black) is gone — didn't fit a light hero and the brief asked to
+  reduce, not add, heavy effects.
+- `SectionPanel`'s header now shows the section's number (`nav[].num` —
+  00–05) next to its title, and its backdrop/shadow were softened for a
+  light UI (a heavy black shadow reads very differently on ivory than on
+  near-black).
+- The About panel's photo frame (still empty — see the checklist) is now
+  circular with a violet ring, a small rotated "Hello!" annotation and a
+  role-label chip, instead of a plain rounded rectangle.
+- New `src/lib/color.ts` (`hexToRgba`) — was duplicated in `ProjectCard`,
+  now shared with `ProfilePicker`.
 
 ## Navigation architecture
 
@@ -63,8 +120,8 @@ a scrolling webpage:
 - **Hero** (`src/components/hero`) — the entire homepage now: name, role,
   positioning statement, two CTAs, ambient particles, and a GSAP
   scroll-parallax on the background layers.
-- **WorkContent** (`src/components/sections/Work.tsx`) — a "Continue
-  Exploring" row that jumps to another panel, an All / AI + Intelligence /
+- **WorkContent** (`src/components/sections/Work.tsx`) — a "More to
+  Explore" row that jumps to another panel, an All / AI + Intelligence /
   Engineering filter, and a genuinely scrollable `ProjectGrid` (real vertical
   scroll with the panel, not a hidden horizontal drag row) of `ProjectCard`s.
   Each card is a light "browser window" mockup — chrome bar, then a real
@@ -77,11 +134,11 @@ a scrolling webpage:
 - **CertificatesContent** (`src/components/sections/Certificates.tsx`) —
   credentials, shown as verified cards once added; shows an honest "coming
   soon" state until then rather than inventing any.
-- **Profile picker** (`src/components/profiles`) — a Netflix-"who's
-  watching"-style screen shown once per session (after the intro, or on
-  demand from the small grid icon in the nav): each "profile" is a
-  destination (Projects / Certificates / About / Stack / Contact) instead of
-  a person, and picking one opens that panel.
+- **Profile picker** (`src/components/profiles`) — an entry screen shown
+  once per session (after the intro, or on demand from the small grid icon
+  in the nav): each tile is a destination (Projects / Certificates / About /
+  Stack / Contact) rather than a person, with its own accent color, glow,
+  pointer-tilt and metadata line. Picking one opens that panel.
 - **AboutContent** (`src/components/sections/About.tsx`) — the editorial
   "Person Behind the Code" panel: the big statement, a "Story So Far"
   narrative (education + the IBM internship, in flowing prose, sourced from

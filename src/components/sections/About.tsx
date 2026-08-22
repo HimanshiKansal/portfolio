@@ -123,15 +123,34 @@ export function AboutContent() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.7, ease: EASE }}
-                className="relative aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl border border-line"
+                className="relative w-fit"
               >
-                <img
-                  src={profile.photo}
-                  alt={profile.name}
-                  className="h-full w-full object-cover grayscale contrast-125"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-void via-void/10 to-violet/10 mix-blend-multiply" />
-                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" />
+                <motion.div
+                  whileHover={{ scale: 1.03, rotate: -1.5 }}
+                  transition={{ duration: 0.4, ease: EASE }}
+                  className="relative aspect-square w-56 overflow-hidden rounded-full border-2 border-violet/70 shadow-[0_20px_60px_-20px_rgba(124,106,239,0.35)] sm:w-64"
+                >
+                  <img
+                    src={profile.photo}
+                    alt={profile.name}
+                    className="h-full w-full object-cover grayscale contrast-125"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/25 via-transparent to-violet/10 mix-blend-multiply" />
+                </motion.div>
+
+                {/* small hand-set annotation — restrained, not a sticker wall */}
+                <motion.span
+                  initial={{ opacity: 0, rotate: -8 }}
+                  whileInView={{ opacity: 1, rotate: -6 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="pointer-events-none absolute -right-2 -top-4 font-display text-lg italic text-violet sm:-right-4"
+                >
+                  Hello!
+                </motion.span>
+                <span className="absolute -right-6 top-6 rounded-full border border-line bg-void-2 px-3 py-1 font-body text-[10px] font-semibold tracking-[0.15em] text-mist uppercase sm:-right-8">
+                  {profile.role}
+                </span>
               </motion.div>
             )}
 

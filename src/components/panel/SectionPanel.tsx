@@ -18,7 +18,7 @@ interface SectionPanelProps {
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
-const PANEL_NAV_ITEMS = nav.filter((item) => item.href !== 'home') as { label: string; href: SectionKey }[]
+const PANEL_NAV_ITEMS = nav.filter((item) => item.href !== 'home') as { label: string; href: SectionKey; num: string }[]
 
 /**
  * The reusable "independent window" shell every section opens inside —
@@ -64,7 +64,7 @@ export function SectionPanel({ section, title, onClose, onNavigate, dismissOnEsc
         aria-label="Close panel"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-void/70 backdrop-blur-md"
+        className="absolute inset-0 cursor-default bg-charcoal/[0.09] backdrop-blur-md"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -77,10 +77,15 @@ export function SectionPanel({ section, title, onClose, onNavigate, dismissOnEsc
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 12 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="absolute inset-2 flex flex-col overflow-hidden rounded-2xl border border-line bg-void shadow-[0_50px_140px_-30px_rgba(0,0,0,0.75)] sm:inset-6 sm:rounded-3xl lg:inset-10"
+        className="absolute inset-2 flex flex-col overflow-hidden rounded-2xl border border-line bg-void shadow-[0_40px_100px_-36px_rgba(24,24,27,0.28)] sm:inset-6 sm:rounded-3xl lg:inset-10"
       >
         <header className="flex shrink-0 items-center justify-between gap-4 border-b border-line bg-void/95 px-5 py-4 backdrop-blur-sm sm:px-8 sm:py-5">
-          <h2 className="font-display text-lg font-semibold tracking-[0.05em] text-off-white sm:text-xl">{title}</h2>
+          <span className="flex items-baseline gap-3">
+            <span className="font-body text-xs font-semibold tracking-[0.15em] text-smoke">
+              {PANEL_NAV_ITEMS.find((item) => item.href === section)?.num}
+            </span>
+            <h2 className="font-display text-lg font-semibold tracking-[0.05em] text-off-white sm:text-xl">{title}</h2>
+          </span>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Panel navigation">
             {PANEL_NAV_ITEMS.map((item) => (

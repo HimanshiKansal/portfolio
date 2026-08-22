@@ -27,8 +27,8 @@ export function MagneticButton({
     'group relative inline-flex items-center gap-3 rounded-full px-8 py-4 font-body text-sm font-semibold tracking-[0.08em] uppercase transition-colors duration-300'
   const styles =
     variant === 'primary'
-      ? 'bg-off-white text-void hover:bg-violet hover:text-off-white'
-      : 'border border-line text-off-white hover:border-off-white'
+      ? 'bg-off-white text-void hover:bg-violet hover:text-paper'
+      : 'border border-line text-off-white hover:border-off-white hover:bg-charcoal/[0.03]'
 
   return (
     <motion.div

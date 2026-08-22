@@ -9,10 +9,10 @@ export function ContactContent() {
   return (
     <div className="relative flex min-h-[75vh] flex-col justify-between overflow-hidden py-16 sm:py-20">
       <GridOverlay />
-      <ParticleField className="pointer-events-none absolute inset-0 h-full w-full opacity-35" />
+      <ParticleField className="pointer-events-none absolute inset-0 h-full w-full opacity-20" />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(60% 50% at 50% 40%, rgba(116,214,232,0.08), transparent 70%)' }}
+        style={{ background: 'radial-gradient(60% 50% at 50% 40%, rgba(224,114,138,0.06), transparent 70%)' }}
       />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
@@ -59,8 +59,8 @@ export function ContactContent() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-balance text-center font-display text-[9vw] font-medium tracking-[-0.02em] text-charcoal-2 sm:text-6xl"
-          style={{ WebkitTextStroke: '1px #2a2a31', color: 'transparent' }}
+          className="text-balance text-center font-display text-[9vw] font-medium tracking-[-0.02em] sm:text-6xl"
+          style={{ WebkitTextStroke: '1px #ddd9d0', color: 'transparent' }}
         >
           {profile.nameParts.join(' ')}
         </motion.h3>
