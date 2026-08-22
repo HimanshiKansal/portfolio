@@ -1,4 +1,4 @@
-# Himanshi Kansl — Portfolio
+# Himanshi Kansal — Portfolio
 
 A cinematic, streaming-platform-inspired portfolio. Built as a real production
 frontend — Vite + React 19 + TypeScript, Tailwind CSS v4, Framer Motion, GSAP
@@ -32,6 +32,14 @@ npm run lint      # oxlint
 - **Case study** (`src/components/caseStudy`) — the full-screen project
   detail view. Sections only render when there's real content for them (see
   the checklist below) rather than showing placeholder copy.
+- **Certificates** (`src/components/sections/Certificates.tsx`) — credentials,
+  shown as verified cards once added; shows an honest "coming soon" state
+  until then rather than inventing any.
+- **Profile picker** (`src/components/profiles`) — a Netflix-"who's
+  watching"-style screen shown once per session (after the intro, or on
+  demand from the small grid icon in the nav): each "profile" is a
+  destination (Projects / Certificates / About / Stack / Contact) instead of
+  a person, and picking one jumps straight there.
 - **About** (`src/components/sections/About.tsx`) — the editorial "Person
   Behind the Code" section.
 - **Stack** (`src/components/sections/Stack.tsx`) — the interactive tech
@@ -57,6 +65,7 @@ experience:
   - `links.demo`, `links.github` — only rendered when present.
   - `caseStudy.howIBuilt`, `keyFeatures`, `aiIntelligence`, `uiProductExperience`, `challenges`, `outcome`.
 - `stack[].projects` — for each technology, which project slugs it was actually used in. This drives the constellation's hover connections.
+- `certificates` — add real entries (`{ title, issuer, date, credentialUrl? }`) to replace the "coming soon" state on the Certificates section.
 
 ## Design notes
 

@@ -8,8 +8,8 @@
  */
 
 export const profile = {
-  name: 'Himanshi Kansl',
-  nameParts: ['HIMANSHI', 'KANSL'],
+  name: 'Himanshi Kansal',
+  nameParts: ['HIMANSHI', 'KANSAL'],
   role: 'Software Developer',
   tagline: 'A Developer. A Builder. A Problem Solver.',
   positioning:
@@ -134,6 +134,20 @@ export const projects: Project[] = [
   },
 ]
 
+export interface Certificate {
+  title: string
+  issuer: string
+  date: string
+  /** TODO */
+  credentialUrl?: string
+}
+
+// TODO — add your real certificates/credentials here, e.g.
+// { title: 'Certificate Name', issuer: 'Issuing Org', date: '2025', credentialUrl: 'https://...' }
+// Left empty on purpose — the Certificates section shows an honest "coming soon"
+// state rather than inventing credentials.
+export const certificates: Certificate[] = []
+
 export interface StackNode {
   id: string
   label: string
@@ -156,13 +170,27 @@ export const stack: StackNode[] = [
 export const nav = [
   { label: 'Home', href: 'home' },
   { label: 'Work', href: 'work' },
+  { label: 'Certificates', href: 'certificates' },
   { label: 'About', href: 'about' },
   { label: 'Stack', href: 'stack' },
   { label: 'Contact', href: 'contact' },
 ] as const
 
-export const rows: { title: string; id: string; category: ProjectCategory | 'all' }[] = [
-  { title: 'Featured Projects', id: 'featured', category: 'all' },
-  { title: 'AI + Intelligence', id: 'ai', category: 'ai' },
-  { title: 'Engineering', id: 'engineering', category: 'engineering' },
+export type ProfileIcon = 'projects' | 'certificates' | 'about' | 'stack' | 'contact'
+
+export interface ProfileOption {
+  id: string
+  label: string
+  description: string
+  target: string
+  icon: ProfileIcon
+}
+
+/** Netflix-style "choose a profile" tiles — each one is a destination, not a person. */
+export const profiles: ProfileOption[] = [
+  { id: 'projects', label: 'Projects', description: 'See the work', target: 'work', icon: 'projects' },
+  { id: 'certificates', label: 'Certificates', description: 'Credentials & training', target: 'certificates', icon: 'certificates' },
+  { id: 'about', label: 'About', description: 'The person behind it', target: 'about', icon: 'about' },
+  { id: 'stack', label: 'Stack', description: 'Tools & technologies', target: 'stack', icon: 'stack' },
+  { id: 'contact', label: 'Contact', description: "Let's talk", target: 'contact', icon: 'contact' },
 ]

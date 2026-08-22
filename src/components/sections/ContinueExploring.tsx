@@ -11,9 +11,10 @@ const chapters: Chapter[] = [
   { ep: '01', title: 'Featured Projects', target: 'row-featured' },
   { ep: '02', title: 'AI + Intelligence', target: 'row-ai' },
   { ep: '03', title: 'Engineering', target: 'row-engineering' },
-  { ep: '04', title: 'About the Developer', target: 'about' },
-  { ep: '05', title: 'Tech Stack', target: 'stack' },
-  { ep: '06', title: "Let's Build Something", target: 'contact' },
+  { ep: '04', title: 'Certificates', target: 'certificates' },
+  { ep: '05', title: 'About the Developer', target: 'about' },
+  { ep: '06', title: 'Tech Stack', target: 'stack' },
+  { ep: '07', title: "Let's Build Something", target: 'contact' },
 ]
 
 /** A streaming-platform "continue watching" row — repurposed as a real, working table of contents for the page. */

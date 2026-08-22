@@ -7,7 +7,11 @@ import { MobileMenu } from './MobileMenu'
 
 const SECTION_IDS = nav.map((n) => n.href)
 
-export function Nav() {
+interface NavProps {
+  onOpenProfiles: () => void
+}
+
+export function Nav({ onOpenProfiles }: NavProps) {
   const [solid, setSolid] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const active = useActiveSection(SECTION_IDS)
@@ -67,24 +71,41 @@ export function Nav() {
             ))}
           </nav>
 
-          <button
-            onClick={() => setMenuOpen((v) => !v)}
-            data-cursor="link"
-            className="relative flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-          >
-            <motion.span
-              animate={{ rotate: menuOpen ? 45 : 0, y: menuOpen ? 6 : 0 }}
-              className="h-px w-6 bg-off-white"
-            />
-            <motion.span animate={{ opacity: menuOpen ? 0 : 1 }} className="h-px w-6 bg-off-white" />
-            <motion.span
-              animate={{ rotate: menuOpen ? -45 : 0, y: menuOpen ? -6 : 0 }}
-              className="h-px w-6 bg-off-white"
-            />
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={onOpenProfiles}
+              data-cursor="link"
+              aria-label="Choose a profile"
+              title="Choose a profile"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-mist transition-colors hover:border-off-white hover:text-off-white"
+            >
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="5.5" height="5.5" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
+                <rect x="8.5" y="1" width="5.5" height="5.5" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
+                <rect x="1" y="8.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
+                <rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
+            </button>
+
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              data-cursor="link"
+              className="relative flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              <motion.span
+                animate={{ rotate: menuOpen ? 45 : 0, y: menuOpen ? 6 : 0 }}
+                className="h-px w-6 bg-off-white"
+              />
+              <motion.span animate={{ opacity: menuOpen ? 0 : 1 }} className="h-px w-6 bg-off-white" />
+              <motion.span
+                animate={{ rotate: menuOpen ? -45 : 0, y: menuOpen ? -6 : 0 }}
+                className="h-px w-6 bg-off-white"
+              />
+            </button>
+          </div>
         </div>
       </motion.header>
 
