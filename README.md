@@ -65,7 +65,11 @@ experience:
   - `links.demo`, `links.github` — only rendered when present.
   - `caseStudy.howIBuilt`, `keyFeatures`, `aiIntelligence`, `uiProductExperience`, `challenges`, `outcome`.
 - `stack[].projects` — for each technology, which project slugs it was actually used in. This drives the constellation's hover connections.
-- `certificates` — add real entries (`{ title, issuer, date, credentialUrl? }`) to replace the "coming soon" state on the Certificates section.
+
+`certificates` is already filled in with your 14 real credentials — the source
+files live in `public/certificates/` and "View Credential" opens the actual
+document. Add a new one the same way: drop the file in `public/certificates/`
+and add a matching entry to `certificates` in `content.ts`.
 
 ## Design notes
 

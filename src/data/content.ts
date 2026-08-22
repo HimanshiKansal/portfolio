@@ -138,15 +138,97 @@ export interface Certificate {
   title: string
   issuer: string
   date: string
-  /** TODO */
+  /** Local copy of the real certificate — served from /public/certificates. */
   credentialUrl?: string
 }
 
-// TODO — add your real certificates/credentials here, e.g.
-// { title: 'Certificate Name', issuer: 'Issuing Org', date: '2025', credentialUrl: 'https://...' }
-// Left empty on purpose — the Certificates section shows an honest "coming soon"
-// state rather than inventing credentials.
-export const certificates: Certificate[] = []
+// Real certificates — files live in public/certificates. Newest first.
+export const certificates: Certificate[] = [
+  {
+    title: 'Python Foundation Certification',
+    issuer: 'Infosys Springboard',
+    date: 'June 2026',
+    credentialUrl: '/certificates/python-foundation-certification-infosys.pdf',
+  },
+  {
+    title: 'Practical GenAI: Basics, Tools, Use Cases, Ethics, Future',
+    issuer: 'Infosys Springboard',
+    date: 'July 2026',
+    credentialUrl: '/certificates/practical-genai-infosys.pdf',
+  },
+  {
+    title: 'Practical GenAI: Basics, Tools, Use Cases, Ethics, Future',
+    issuer: 'Udemy',
+    date: 'July 2026',
+    credentialUrl: '/certificates/practical-genai-udemy.pdf',
+  },
+  {
+    title: 'AWS Academy Graduate — Cloud Foundations',
+    issuer: 'AWS Academy',
+    date: 'July 2026',
+    credentialUrl: '/certificates/aws-academy-cloud-foundations.pdf',
+  },
+  {
+    title: 'Claude Code in Action',
+    issuer: 'Anthropic',
+    date: 'March 2026',
+    credentialUrl: '/certificates/claude-code-in-action.pdf',
+  },
+  {
+    title: 'Gamecraft: Android Mobile App Development Workshop',
+    issuer: 'Dept. of Computer Science, CHRIST (Deemed to be University)',
+    date: 'September 2025',
+    credentialUrl: '/certificates/gamecraft-android-workshop.png',
+  },
+  {
+    title: 'INTERFACE 2025 — Certificate of Appreciation',
+    issuer: 'Dept. of Computer Science, CHRIST (Deemed to be University)',
+    date: 'August 2025',
+    credentialUrl: '/certificates/interface-2025-volunteer.jpg',
+  },
+  {
+    title: 'Regional Faculty Workshops — Certificate of Volunteering',
+    issuer: 'IEEE Bangalore Section & IEEE SB CHRIST',
+    date: 'July 2025',
+    credentialUrl: '/certificates/ieee-regional-faculty-workshops.jpg',
+  },
+  {
+    title: 'CAPS Credit Course — Volunteer for Operations',
+    issuer: 'CAPS, CHRIST (Deemed to be University)',
+    date: '2025–26',
+    credentialUrl: '/certificates/caps-volunteer-certificate.pdf',
+  },
+  {
+    title: 'IEEE Student Member — Bangalore Section',
+    issuer: 'IEEE',
+    date: '2025',
+    credentialUrl: '/certificates/ieee-student-member.pdf',
+  },
+  {
+    title: 'Inohax 2.0 — Hackathon Participation',
+    issuer: 'Inovact Pvt Ltd',
+    date: 'May 2025',
+    credentialUrl: '/certificates/inohax-2-hackathon.pdf',
+  },
+  {
+    title: 'Programming in Core Java',
+    issuer: 'Infosys Springboard',
+    date: 'December 2024',
+    credentialUrl: '/certificates/programming-in-core-java-infosys.pdf',
+  },
+  {
+    title: 'Golden Era Graphics: Indian Design in Retro Advertising Posters',
+    issuer: 'MESTA Design Lab · VINYASA 2024, CHRIST (Deemed to be University)',
+    date: 'September 2024',
+    credentialUrl: '/certificates/vinyasa-golden-era-graphics-workshop.pdf',
+  },
+  {
+    title: 'C Programming Course',
+    issuer: 'Infosys Springboard',
+    date: 'July 2024',
+    credentialUrl: '/certificates/c-programming-course-infosys.pdf',
+  },
+]
 
 export interface StackNode {
   id: string

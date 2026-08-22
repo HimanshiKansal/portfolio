@@ -38,7 +38,7 @@ export function Certificates() {
           <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {certificates.map((c, i) => (
               <motion.div
-                key={c.title}
+                key={`${c.title}-${c.issuer}`}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
