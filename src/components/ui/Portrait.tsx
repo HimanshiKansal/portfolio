@@ -94,7 +94,7 @@ export function Portrait({ src, alt, ringText, initials, caption, size = 'lg', c
           ) : (
             <span
               className="flex h-full w-full items-center justify-center"
-              style={{ background: 'radial-gradient(120% 120% at 30% 20%, rgba(139,123,255,0.16), rgba(47,143,196,0.10) 55%, transparent 78%)' }}
+              style={{ background: 'radial-gradient(120% 120% at 30% 20%, rgba(139,123,255,0.16), rgba(79,179,232,0.12) 55%, transparent 78%)' }}
             >
               <span
                 className={`font-display font-medium tracking-[-0.03em] text-off-white/85 ${

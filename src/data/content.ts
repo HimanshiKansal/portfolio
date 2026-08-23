@@ -18,7 +18,7 @@ export const profile = {
   currentlyBuilding: 'TrustBuy AI',
   positioning:
     'Building intelligent products at the intersection of software, AI and thoughtful design.',
-  email: 'himamshikansal80@gmail.com',
+  email: 'himanshi.kansal@bcah.christuniversity.in',
   github: 'https://github.com/Himanshik23',
   linkedin: 'https://www.linkedin.com/in/himanshi-kansal-ag/',
   // Editorial statement for the About section — provided by you.

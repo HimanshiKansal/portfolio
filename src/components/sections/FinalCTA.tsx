@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { profile } from '../../data/content'
 import { MagneticButton } from '../ui/MagneticButton'
+import { CopyEmail } from '../ui/CopyEmail'
 import { TextReveal } from '../ui/TextReveal'
 import { ParticleField } from '../effects/ParticleField'
 import { GridOverlay } from '../effects/GridOverlay'
@@ -12,7 +13,7 @@ export function ContactContent() {
       <ParticleField className="pointer-events-none absolute inset-0 h-full w-full opacity-20" />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(60% 50% at 50% 40%, rgba(224,114,138,0.06), transparent 70%)' }}
+        style={{ background: 'radial-gradient(60% 50% at 50% 40%, rgba(242,119,143,0.07), transparent 70%)' }}
       />
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
@@ -35,21 +36,25 @@ export function ContactContent() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-          className="mt-12 flex flex-wrap items-center justify-center gap-4"
+          className="mt-12"
         >
-          <MagneticButton href={`mailto:${profile.email}`} cursor="link">
-            Email Me
-          </MagneticButton>
-          {profile.github && (
-            <MagneticButton href={profile.github} variant="ghost" cursor="link">
-              GitHub
-            </MagneticButton>
-          )}
-          {profile.linkedin && (
-            <MagneticButton href={profile.linkedin} variant="ghost" cursor="link">
-              LinkedIn
-            </MagneticButton>
-          )}
+          <CopyEmail
+            email={profile.email}
+            trailing={
+              <>
+                {profile.github && (
+                  <MagneticButton href={profile.github} variant="ghost" cursor="link">
+                    GitHub
+                  </MagneticButton>
+                )}
+                {profile.linkedin && (
+                  <MagneticButton href={profile.linkedin} variant="ghost" cursor="link">
+                    LinkedIn
+                  </MagneticButton>
+                )}
+              </>
+            }
+          />
         </motion.div>
       </div>
 
@@ -60,7 +65,7 @@ export function ContactContent() {
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="text-balance text-center font-display text-[9vw] font-medium tracking-[-0.02em] sm:text-6xl"
-          style={{ WebkitTextStroke: '1px #ddd9d0', color: 'transparent' }}
+          style={{ WebkitTextStroke: '1px var(--color-smoke)', color: 'transparent' }}
         >
           {profile.nameParts.join(' ')}
         </motion.h3>

@@ -27,7 +27,9 @@ export function MagneticButton({
     'group relative inline-flex items-center gap-3 rounded-full px-8 py-4 font-body text-sm font-semibold tracking-[0.08em] uppercase transition-colors duration-300'
   const styles =
     variant === 'primary'
-      ? 'bg-off-white text-void hover:bg-violet hover:text-paper'
+      // the transparent border keeps both variants the SAME height — the ghost
+      // variant's 1px border would otherwise make it 2px taller in a shared row
+      ? 'border border-transparent bg-off-white text-void hover:bg-violet hover:text-paper'
       : 'border border-line text-off-white hover:border-off-white hover:bg-off-white/[0.06]'
 
   return (
