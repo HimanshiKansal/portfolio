@@ -10,8 +10,8 @@
 const SOUND_SRC = '/sounds/intro-tadum.mp3'
 const SOUND_PREF_KEY = 'hk_intro_sound'
 
-/** Loud enough to land, quiet enough not to startle someone on headphones. */
-export const PEAK_VOLUME = 0.55
+/** Loud enough to land crisply without distortion. */
+export const PEAK_VOLUME = 0.75
 
 export function soundEnabled(): boolean {
   if (typeof window === 'undefined') return false
@@ -26,8 +26,7 @@ export function rememberSoundPref(on: boolean) {
 export function createIntroAudio(): HTMLAudioElement {
   const audio = new Audio(SOUND_SRC)
   audio.preload = 'auto'
-  // Starts silent and is ramped up — a hard start at full volume clicks.
-  audio.volume = 0
+  audio.volume = PEAK_VOLUME
   return audio
 }
 

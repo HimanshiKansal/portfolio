@@ -56,7 +56,7 @@ const DONE_AT = 3260
 export function Intro({ onComplete }: IntroProps) {
   const reducedMotion = usePrefersReducedMotion()
   const [beat, setBeat] = useState<Beat>('build')
-  const [soundState, setSoundState] = useState<'on' | 'off' | 'blocked'>('off')
+  const [soundState, setSoundState] = useState<'on' | 'off' | 'blocked'>(() => (soundEnabled() ? 'on' : 'off'))
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const timers = useRef<number[]>([])
   const finished = useRef(false)
@@ -94,30 +94,27 @@ export function Intro({ onComplete }: IntroProps) {
     }
   }, [reducedMotion, finish])
 
-  /* ---- sound: try to play; if the autoplay policy blocks it, wait for a gesture ---- */
+  /* ---- sound: try to play immediately; if browser blocks autoplay, unlock on first gesture ---- */
   useEffect(() => {
     if (reducedMotion || !soundEnabled()) return
 
     const audio = createIntroAudio()
     audioRef.current = audio
     let cancelled = false
-    let cancelRamp: (() => void) | undefined
 
     audio
       .play()
       .then(() => {
         if (cancelled) return
         setSoundState('on')
-        cancelRamp = rampVolume(audio, PEAK_VOLUME, 260)
       })
       .catch(() => {
-        // Autoplay policy, not a real failure.
+        // Browser autoplay policy restricted unprompted audio until user gesture
         if (!cancelled) setSoundState('blocked')
       })
 
     return () => {
       cancelled = true
-      cancelRamp?.()
       stopIntroAudio(audio)
       audioRef.current = null
     }
@@ -127,13 +124,13 @@ export function Intro({ onComplete }: IntroProps) {
     if (soundState !== 'blocked') return
 
     const start = () => {
-      const audio = audioRef.current
-      if (!audio) return
+      const audio = audioRef.current ?? createIntroAudio()
+      audioRef.current = audio
+      audio.volume = PEAK_VOLUME
       audio
         .play()
         .then(() => {
           setSoundState('on')
-          rampVolume(audio, PEAK_VOLUME, 200)
         })
         .catch(() => {})
     }
@@ -165,11 +162,11 @@ export function Intro({ onComplete }: IntroProps) {
     rememberSoundPref(true)
     const next = audio ?? createIntroAudio()
     audioRef.current = next
+    next.volume = PEAK_VOLUME
     next
       .play()
       .then(() => {
         setSoundState('on')
-        rampVolume(next, PEAK_VOLUME, 200)
       })
       .catch(() => setSoundState('blocked'))
   }, [soundState])
