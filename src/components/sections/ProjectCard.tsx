@@ -41,7 +41,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
     <motion.button
       onClick={() => onOpen(project.slug)}
       data-cursor="view"
-      initial={{ opacity: 0, y: 30, boxShadow: '0px 0px 0px 0px rgba(0,0,0,0)', borderColor: '#38383f' }}
+      initial={{ opacity: 0, y: 30, boxShadow: '0px 0px 0px 0px rgba(0,0,0,0)', borderColor: '#34343f' }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: (index % 6) * 0.06 }}
@@ -83,9 +83,11 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
             layout === 'split' ? 'lg:flex-1 lg:justify-center lg:pt-0' : ''
           }`}
         >
-          {project.categories.length > 0 && (
-            <p className="font-body text-[10px] font-semibold tracking-[0.25em] text-ice uppercase opacity-80">
-              {project.categories.join(' / ')}
+          {(project.categories.length > 0 || project.timeline) && (
+            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-body text-[10px] font-semibold tracking-[0.25em] uppercase">
+              {project.categories.length > 0 && <span className="text-ice opacity-80">{project.categories.join(' / ')}</span>}
+              {project.categories.length > 0 && project.timeline && <span className="h-2.5 w-px bg-paper/25" aria-hidden="true" />}
+              {project.timeline && <span className="text-paper/45">{project.timeline}</span>}
             </p>
           )}
 

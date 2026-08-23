@@ -17,7 +17,81 @@ npm run preview  # serve the production build locally
 npm run lint      # oxlint
 ```
 
-## Visual refinement pass — light editorial palette
+## Deploying to Vercel
+
+The repo is deploy-ready — import it in Vercel and accept the defaults, or:
+
+```bash
+npx vercel
+```
+
+`vercel.json` carries the two things a default Vite deploy gets wrong here:
+
+- **SPA rewrites.** The app routes on real paths (`/about`, `/work/trustbuy-ai`)
+  via `history.pushState`, so without a rewrite a hard refresh or a shared deep
+  link would 404. The rewrite excludes anything with a file extension, so the
+  certificate PDFs, the intro audio and `og.png` keep being served from disk
+  instead of being swallowed by `index.html`.
+- **Cache headers** for `/certificates/*` and `/sounds/*`, which aren't
+  content-hashed the way Vite's `/assets` output is.
+
+Nothing else is required: no environment variables, no server, no external
+services. Everything the site needs is committed in `public/`.
+
+## The intro
+
+A ~3.2s cinematic entry. Columns of light rise into an **H** monogram, a
+specular sweep crosses it, it lands on the beat, then the frame washes from ink
+to ivory and hands straight to the profile picker.
+
+- The letter is an SVG path used as a **CSS mask** (`H_PATH` in
+  `src/components/intro/Intro.tsx`), so the animated colour columns *become*
+  the letter rather than being drawn on top of it. Change the ramp by editing
+  `COLUMNS`; retime the whole thing via `TIMELINE` / `DONE_AT`.
+- **Sound** is `public/sounds/intro-tadum.mp3`. Browsers block sound-on autoplay
+  until a page has seen a user gesture, so `src/lib/introSound.ts` treats a
+  rejected `play()` as normal: the control reads "Tap for sound" and the first
+  click or keypress starts it. Muting is remembered in `localStorage`, and the
+  jingle fades out with the visuals rather than being cut dead.
+- It plays on **every load of the homepage** — there's no "play intro" button,
+  the site simply opens with it. A shared deep link (`/about`,
+  `/work/<slug>`) skips it and goes straight to that panel, since holding a
+  visitor on an intro they didn't ask for would be the wrong trade. It's
+  skippable at any point, and is replaced entirely — no sound, no wait —
+  under `prefers-reduced-motion`.
+- Where it hands off depends on the session: the first load of a session goes
+  intro -> profile picker; later loads go intro -> homepage, because that
+  choice has already been made.
+
+**The intro never lets the homepage flash.** Its outer shell never animates
+opacity; it stays fully opaque and animates *background colour* instead, so
+there's no window where two half-transparent layers overlap and reveal the page
+underneath. The `ProfilePicker` shell follows the same rule. If you touch either
+component, keep that invariant.
+
+## The palette
+
+The site runs a **dark cinematic** palette: a deep near-black ground, light
+type, and vivid accents used sparingly. It's defined entirely as tokens in the
+`@theme` block of `src/index.css`, and every token carries a ROLE rather than a
+literal colour — `void` is "the base surface", `off-white` is "the primary
+foreground", `charcoal` is "a deliberate contrast pocket", `paper` is "a light
+value used on top of those pockets". That discipline is why the whole site can
+change theme in a handful of lines.
+
+Two rules worth keeping if you re-theme it again:
+
+- **Blend modes need literal colours, not tokens.** The custom cursor uses
+  `mix-blend-difference`, which needs a real `#fff` to invert correctly on both
+  the dark ground and the light pockets. Pointing it at a token broke it once
+  already.
+- **`paper` stays light in every theme.** The certificate letterboxes and the
+  project "screen" mockups depend on it to read as real documents and
+  screenshots.
+
+Swapping the primary accent (say, to a Netflix crimson) is a one-line change to
+`--color-violet` and its `-dim` pair.
+
 
 The site flipped from a near-black theme to a warm-ivory one, plus a bug fix
 and some copy changes:
@@ -172,29 +246,59 @@ experience:
 
 `profile.github`, `profile.linkedin` and `profile.email` are filled in. `links.demo`/`links.github` on each project are still empty — add them and the corresponding buttons appear on that project's case study.
 
-Seven projects are listed now. Three have real detail from the resume:
+Eight projects are listed now. Five have real detail:
 
-- **TrustBuy AI** and **Emotion-Aware Financial Companion** have real `tech` and case-study detail; `caseStudy.challenges` is still empty for both since the resume didn't state one.
+- **TrustBuy AI** and **Emotion-Aware Financial Companion** have real `tech` and case-study detail from the resume; `caseStudy.challenges` is still empty for both since the resume didn't state one.
+- **ARES — Adaptive Rescue & Exploration System** and **Wumpus World — Intelligent Agent Simulation** are written up from their actual GitHub repos (README, module layout and techniques), and both link to their source.
 - **Enterprise Expense Tracker & Fund Manager** isn't in the resume, so its `tech`/`caseStudy` fields are still empty.
-- **AI Ares Hackathon**, **CampusBuzz**, **PVFPE** and **MoodMint** were just added by name — `tagline`, `categories`, `tech` and `caseStudy` are all intentionally empty (`Project.tagline` and every field on `CaseStudySection` are optional for exactly this reason). Each renders fine with just a title and an honest "case study coming soon" state; fill in `content.ts` the same way as the other projects once you share the details/links.
+- **CampusBuzz**, **PVFPE** and **MoodMint** exist by name only — `tagline`, `categories`, `tech` and `caseStudy` are intentionally empty (`Project.tagline` and every field on `CaseStudySection` are optional for exactly this reason). Each renders fine with just a title and an honest "case study coming soon" state; fill in `content.ts` the same way as the others once you share the details.
 
-`stack[].projects` — partially filled from the resume (Python, AI/ML, JavaScript, React and SQL are connected to real projects); Java, C++, Node.js and Git aren't tied to a specific project yet since nothing states where they were used. None of the four new projects are wired into the constellation yet either, for the same reason.
+`github.com/Himanshik23` has one further repo, **FSD**, which is empty (no
+files, no language) — nothing to write a case study from, so it isn't listed.
 
-`certificates` is already filled in with your 14 real credentials — the source
-files live in `public/certificates/` and "View Credential" opens the actual
-document. Add a new one the same way: drop the file in `public/certificates/`
-and add a matching entry to `certificates` in `content.ts`.
+`Project.timeline` is the small year/status line on each card ("In development
+· 2026", "Hackathon · Aug 2026"). It's set only where a real date is known;
+the card omits the whole metadata row rather than guessing.
+
+`stack[].projects` — Python and AI/ML are now wired to four projects each
+(including the two from GitHub); JavaScript, React and SQL are connected from
+the resume. Java, C++, Node.js and Git still aren't tied to a specific project,
+since nothing states where they were used.
+
+`certificates` is filled in with your 14 real credentials, and the panel now
+shows **the certificates themselves** rather than a generic icon: each card is
+a rendered preview of the document, and clicking one opens a lightbox (arrow
+keys or the on-screen arrows step through them, Escape closes just the
+lightbox) with a link to the original PDF.
+
+Those previews are generated from the source files:
+
+```bash
+pip install pymupdf pillow
+python scripts/generate-certificate-previews.py
+```
+
+which writes `public/certificates/thumb/<name>.jpg` (grid) and
+`public/certificates/full/<name>.jpg` (lightbox).
+`certificatePreview()` in `content.ts` derives both paths from each
+certificate's `credentialUrl`, so they can't drift out of sync. To add a
+credential: drop the file in `public/certificates/`, add its entry to
+`certificates` in `content.ts`, re-run the script.
 
 `profile.focus` and `profile.story` are filled in too, sourced from
 `Himanshi_Resume1.pdf` — edit them directly in `content.ts` if you want to
 change what shows.
 
-**`profile.photo` is still empty — this is the one field a chat paste can't
-fill.** There's no way for Claude to pull an image out of the conversation
-and save it as a file; drop the photo into `public/` yourself (e.g.
-`public/profile.jpg`) and set `profile.photo = '/profile.jpg'` in
-`content.ts`. The About panel is already wired to show it — grayscale with a
-violet tint to match the rest of the site — the moment that field is set.
+**Your photo: save it as `public/profile.jpg` and you're done — no code
+change.** `profile.photo` already points at `/profile.jpg`, and `<Portrait>`
+preflights that file: if it decodes, the photo renders inside the circular
+frame; if it's missing, you get a designed **HK** monogram in the same frame
+instead. Either way the layout is deliberate and there's never a broken image,
+so the file is the only step. A square-ish crop (roughly 800×800 or larger)
+looks best — it's displayed in a circle with an orbiting name label around it.
+
+(A photo pasted into a chat can't be written to disk — that's why this is a
+file you drop in rather than something that could be done for you.)
 
 ## Design notes
 

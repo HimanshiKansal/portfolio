@@ -27,12 +27,11 @@ type Phase = 'intro' | 'profiles' | 'site'
 
 function initialPhase(): Phase {
   if (typeof window === 'undefined') return 'site'
-  // A direct deep link (e.g. someone opens /about) should open that panel
-  // immediately rather than force the cinematic intro/profile flow first.
+  // A direct deep link (e.g. someone opens /about, or a shared case-study
+  // link) jumps straight there — holding a visitor on an intro they didn't
+  // ask for would be the wrong trade. Every other load opens on the intro.
   if (parseRoute(window.location.pathname).section) return 'site'
-  if (!window.sessionStorage.getItem(INTRO_KEY)) return 'intro'
-  if (!window.sessionStorage.getItem(PROFILE_KEY)) return 'profiles'
-  return 'site'
+  return 'intro'
 }
 
 const SECTION_TITLES: Record<SectionKey, string> = {
@@ -51,13 +50,11 @@ export default function App() {
   useBodyScrollLock(introOrProfileOpen)
   useLenis(!introOrProfileOpen && !section)
 
+  /** First load of a session hands off to the profile picker; later loads,
+   *  where that choice has already been made, go straight to the homepage. */
   function finishIntro() {
     window.sessionStorage.setItem(INTRO_KEY, '1')
     setPhase(window.sessionStorage.getItem(PROFILE_KEY) ? 'site' : 'profiles')
-  }
-
-  function playIntro() {
-    setPhase('intro')
   }
 
   function selectProfile(target: SectionKey) {
@@ -84,7 +81,7 @@ export default function App() {
       <Nav activeSection={section} onOpenSection={openSection} onGoHome={closeSection} onOpenProfiles={() => setPhase('profiles')} />
 
       <main>
-        <Hero onPlayIntro={playIntro} onExploreWork={() => openSection('work')} />
+        <Hero onExploreWork={() => openSection('work')} onOpenContact={() => openSection('contact')} />
       </main>
 
       <AnimatePresence>

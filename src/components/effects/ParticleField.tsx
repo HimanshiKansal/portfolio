@@ -14,8 +14,9 @@ interface Particle {
 
 const COLORS: Record<Particle['hue'], string> = {
   ice: '47, 143, 196',
-  violet: '124, 106, 239',
-  ink: '24, 24, 27',
+  violet: '139, 123, 255',
+  /* neutral dust — a light value, since these sit on the dark page */
+  ink: '198, 197, 208',
 }
 
 /**

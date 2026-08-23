@@ -1,29 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  /* ---- palette : light editorial — warm ivory surfaces, dark ink text, restrained accents ----
-     Token NAMES carry over from the original dark theme (off-white, void, charcoal, mist...)
-     but their ROLES stay the same even though the VALUES flipped: `void` is still "the base
-     page surface" (now ivory, was near-black), `off-white` is still "the primary foreground
-     text/element color" (now dark ink, was literal off-white). `charcoal` stays a deliberately
-     DARK surface — used sparingly for contrast pockets (project card frames, the tech
-     constellation) — text placed on those uses the `paper` token below, not `off-white`. */
-  --color-void: #f7f6f2;
-  --color-void-2: #f1efe9;
-  --color-charcoal: #18181b;
-  --color-charcoal-2: #232327;
-  --color-line: #ddd9d0;
-  --color-line-dark: #38383f;
-  --color-off-white: #18181b;
-  --color-fog: #48474e;
-  --color-mist: #6c6b73;
-  --color-smoke: #a19fa6;
-  --color-paper: #f3f2ee;
-  --color-violet: #7c6aef;
-  --color-violet-dim: #5b49c9;
-  --color-ice: #2f8fc4;
-  --color-ice-dim: #23709d;
-  --color-coral: #e0728a;
+  /* ---- palette : dark cinematic — deep near-black surfaces, light type, vivid accents ----
+     Every token keeps its ROLE, which is why a whole-site palette change is this small a diff:
+       void        the base page surface
+       void-2      one step up: cards, panel chrome, chips
+       charcoal    a deliberate contrast pocket, a step above void-2 again — project card
+                   frames and the tech constellation. Text on those uses `paper`.
+       paper       a LIGHT surface/text value in both themes — the certificate letterbox and
+                   the project "screen" mockups stay light on purpose so they read as real
+                   documents and screenshots against the dark chrome.
+       off-white   the primary foreground
+       fog/mist/smoke   body copy -> secondary meta -> faint labels and numbering
+     Accents run brighter here than they did on ivory: the same hues wash out on a dark ground
+     unless they're lifted. Swapping the primary accent (e.g. to a Netflix crimson) is a
+     one-line change to --color-violet plus its -dim pair. */
+  --color-void: #0b0b0f;
+  --color-void-2: #141419;
+  --color-charcoal: #17171e;
+  --color-charcoal-2: #212129;
+  --color-line: #26262f;
+  --color-line-dark: #34343f;
+  --color-off-white: #f5f4f1;
+  --color-fog: #c3c2cb;
+  --color-mist: #918f9b;
+  --color-smoke: #7c7b87;   /* tuned to clear 4.5:1 on --color-void */
+  --color-paper: #f5f4f1;
+  --color-violet: #8b7bff;
+  --color-violet-dim: #6d5be0;
+  --color-ice: #4fb3e8;
+  --color-ice-dim: #2f8fc4;
+  --color-coral: #f2778f;
 
   --font-display: 'Bricolage Grotesque', 'Georgia', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -34,6 +41,7 @@
   --animate-drift: drift 22s ease-in-out infinite;
   --animate-pulse-soft: pulseSoft 4s ease-in-out infinite;
   --animate-grid-drift: gridDrift 26s linear infinite;
+  --animate-orbit: orbit 30s linear infinite;
 }
 
 @layer base {
@@ -43,7 +51,7 @@
 
   html {
     background: var(--color-void);
-    color-scheme: light;
+    color-scheme: dark;
     scroll-behavior: auto;
   }
 
@@ -162,6 +170,13 @@
 @keyframes gridDrift {
   0% { background-position: 0px 0px; }
   100% { background-position: 56px 112px; }
+}
+
+/* the label that circles the portrait — stopped entirely under reduced motion
+   by the global rule at the bottom of this file */
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

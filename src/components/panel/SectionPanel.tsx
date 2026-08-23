@@ -64,7 +64,7 @@ export function SectionPanel({ section, title, onClose, onNavigate, dismissOnEsc
         aria-label="Close panel"
         tabIndex={-1}
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-charcoal/[0.09] backdrop-blur-md"
+        className="absolute inset-0 cursor-default bg-black/65 backdrop-blur-md"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -77,7 +77,7 @@ export function SectionPanel({ section, title, onClose, onNavigate, dismissOnEsc
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 12 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="absolute inset-2 flex flex-col overflow-hidden rounded-2xl border border-line bg-void shadow-[0_40px_100px_-36px_rgba(24,24,27,0.28)] sm:inset-6 sm:rounded-3xl lg:inset-10"
+        className="absolute inset-2 flex flex-col overflow-hidden rounded-2xl border border-line bg-void shadow-[0_40px_100px_-30px_rgba(0,0,0,0.75)] sm:inset-6 sm:rounded-3xl lg:inset-10"
       >
         <header className="flex shrink-0 items-center justify-between gap-4 border-b border-line bg-void/95 px-5 py-4 backdrop-blur-sm sm:px-8 sm:py-5">
           <span className="flex items-baseline gap-3">

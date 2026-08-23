@@ -109,7 +109,7 @@ export function ProfilePicker({ onSelect, onSkip }: ProfilePickerProps) {
     >
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(55% 45% at 50% 40%, rgba(124,106,239,0.07), transparent 70%)' }}
+        style={{ background: 'radial-gradient(55% 45% at 50% 40%, rgba(139,123,255,0.07), transparent 70%)' }}
       />
 
       <motion.p

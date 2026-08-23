@@ -29,10 +29,13 @@ export const profile = {
     'BCA student at CHRIST (Deemed to be University), Bengaluru, building toward software and front-end development roles through a mix of coursework, an internship, and independent projects — not one or the other.',
     'That included a Front-End Developer internship at IBM India, where responsive UI work for the Enhanced Ancillary Vendor Repository turned into real, shipped components — built in HTML, CSS and JavaScript, tested across devices, and built alongside developers and designers rather than in isolation.',
   ],
-  // TODO — a real photo. Drop the file in public/ and point this at it,
-  // e.g. '/profile.jpg'. Left empty on purpose: the About panel simply
-  // omits the photo slot until it's real.
-  photo: '',
+  /**
+   * Portrait. Drop the real file at public/profile.jpg and it appears
+   * automatically — <Portrait> falls back to a designed HK monogram if the
+   * file isn't there, so this never renders as a broken image.
+   */
+  photo: '/profile.jpg',
+  location: 'Bengaluru, India',
   // Credits-style facts for the About section — sourced from the resume, kept to
   // short, editorial lines rather than a CV dump.
   focus: [
@@ -65,6 +68,8 @@ export interface Project {
   /** Optional — omitted on the card/case-study hero until there's real copy. */
   tagline?: string
   categories: ProjectCategory[]
+  /** Year and/or status, shown as small card metadata. Omitted when unknown. */
+  timeline?: string
   /** Confirmed technologies for this project — subset of stack.ts ids. Empty until confirmed. */
   tech: string[]
   accent: [string, string]
@@ -83,6 +88,7 @@ export const projects: Project[] = [
     title: 'TrustBuy AI',
     tagline: 'Adaptive AI Purchase Intelligence Platform',
     categories: ['ai'],
+    timeline: 'In development · 2026',
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'Qdrant', 'Next.js', 'TypeScript', 'Claude API'],
     accent: ['#7c6cf0', '#2a2450'],
     links: {},
@@ -113,6 +119,7 @@ export const projects: Project[] = [
     title: 'Emotion-Aware Financial Companion',
     tagline: 'Finance, designed around how Gen-Z actually feels about money',
     categories: ['ai', 'finance'],
+    timeline: 'Jan – Mar 2026',
     tech: ['Python', 'NLP', 'Large Language Models (LLMs)'],
     accent: ['#5fb8dd', '#20304a'],
     links: {},
@@ -166,12 +173,65 @@ export const projects: Project[] = [
   // information (and links) comes in.
   {
     slug: 'ai-ares-hackathon',
-    title: 'AI Ares Hackathon',
-    categories: [],
-    tech: [],
+    title: 'ARES — Adaptive Rescue & Exploration System',
+    tagline: 'Two AI agents that explore, reason, and rescue in an environment that keeps changing',
+    categories: ['ai'],
+    timeline: 'Hackathon · Aug 2026',
+    tech: ['Python', 'Multi-Agent Systems', 'A* Search', 'Heuristic Search', 'Propositional Logic', 'First-Order Logic', 'Dynamic Replanning'],
     accent: ['#9b6cf0', '#241a3d'],
-    links: {},
-    caseStudy: {},
+    links: { github: 'https://github.com/Himanshik23/AI-ARES-Hackathon' },
+    caseStudy: {
+      problem:
+        'A rescue environment does not hold still. Hazards are discovered mid-mission, safe routes stop being safe, and a plan that was optimal a moment ago can walk an agent straight into danger.',
+      whyItMatters:
+        'Single-agent search assumes a map you already have. Real search-and-rescue starts with almost no map at all — so the interesting problem is not finding a path, it is deciding what you know well enough to act on.',
+      idea:
+        'Split the job across two cooperating agents: one whose purpose is to learn the environment, and one whose purpose is to act on what has been learned — with a shared knowledge base as the only thing between them.',
+      howIBuilt:
+        'Built in Python. A Scout Agent explores the grid, detects hazards, and writes what it finds into a shared knowledge base. A Rescue Agent reads that knowledge, reasons about which cells are safe, and plans a route with A* over the discovered map — replanning dynamically whenever the scout reports something that invalidates the current route. Environment, agents, planning, reasoning and inter-agent messaging each live in their own module.',
+      keyFeatures: [
+        'Scout Agent — explores, detects hazards, and updates shared knowledge',
+        'Rescue Agent — plans safe routes and adapts when conditions change',
+        'A shared knowledge base as the single channel between the two agents',
+        'Dynamic replanning instead of one fixed route computed up front',
+      ],
+      aiIntelligence:
+        'The reasoning is explicit rather than learned: propositional and first-order logic over the shared knowledge base decide what counts as known-safe, and A* with a heuristic turns that into a route. Every decision can be traced back to something the scout actually observed.',
+      uiProductExperience: '',
+      challenges: '',
+      outcome: 'Built for a hackathon in August 2026. Source is public on GitHub, with architecture, complexity and PEAS write-ups alongside the code.',
+    },
+  },
+  {
+    slug: 'wumpus-world',
+    title: 'Wumpus World — Intelligent Agent Simulation',
+    tagline: 'A knowledge-based agent that reasons its way through a cave it cannot see',
+    categories: ['ai'],
+    timeline: 'Aug 2026',
+    tech: ['Python', 'Propositional Logic', 'Breadth-First Search', 'Knowledge Representation'],
+    accent: ['#d9a253', '#2e2113'],
+    links: { github: 'https://github.com/Himanshik23/Wumpus-World' },
+    caseStudy: {
+      problem:
+        'The agent never sees the cave. It gets five local percepts — breeze, stench, glitter, bump, scream — and has to find the gold and get back out without ever knowingly stepping into a pit or onto a live Wumpus.',
+      whyItMatters:
+        'It is the classic teaching problem for logical inference under uncertainty, and a genuinely honest test of agent design: guessing gets the agent killed, so the reasoning has to actually hold up.',
+      idea:
+        'Implement the full agent architecture rather than just the search — a physical environment, a reasoning knowledge base, a path planner, and an agent that ties the three together into autonomous behaviour.',
+      howIBuilt:
+        'A modular Python build: an Environment class holds the randomly generated 6x6 cave, hazards and rules; a KnowledgeBase does propositional-style inference to mark cells safe or unsafe; BFS plans optimal routes across cells already proven safe; and the Agent loop decides between exploring, shooting, grabbing and climbing out. Standard library only — no framework doing the thinking.',
+      keyFeatures: [
+        'Randomly generated 6x6 cave with a guaranteed-safe starting region',
+        'Percept-driven inference — the agent maps the cave from breeze and stench alone',
+        'BFS route planning across proven-safe cells only',
+        'Full game rules: arrow mechanics, facing and turning, scoring, win/lose evaluation',
+      ],
+      aiIntelligence:
+        'The knowledge base is the whole point. Each percept narrows what is possible, and the agent only moves onto a cell it can prove is safe — the difference between a search algorithm and an agent that reasons.',
+      uiProductExperience: '',
+      challenges: '',
+      outcome: 'Built in August 2026. Public on GitHub with a documented module breakdown and a sample run.',
+    },
   },
   {
     slug: 'campusbuzz',
@@ -208,6 +268,25 @@ export interface Certificate {
   date: string
   /** Local copy of the real certificate — served from /public/certificates. */
   credentialUrl?: string
+}
+
+export interface CertificatePreview {
+  /** Small JPEG for the grid. */
+  thumb: string
+  /** Large JPEG for the lightbox. */
+  full: string
+}
+
+/**
+ * Every source document in public/certificates has a rendered JPEG preview
+ * beside it — thumb/ for the grid, full/ for the lightbox — generated from
+ * the original file (page 1, for the PDFs). Derived rather than hand-listed
+ * so a new certificate only ever needs its source file adding once.
+ */
+export function certificatePreview(certificate: Certificate): CertificatePreview | null {
+  const stem = certificate.credentialUrl?.replace(/^\/certificates\//, '').replace(/\.[^./]+$/, '')
+  if (!stem) return null
+  return { thumb: `/certificates/thumb/${stem}.jpg`, full: `/certificates/full/${stem}.jpg` }
 }
 
 // Real certificates — files live in public/certificates. Newest first.
@@ -311,8 +390,8 @@ export const stack: StackNode[] = [
   { id: 'javascript', label: 'JavaScript', projects: ['trustbuy-ai'] },
   { id: 'react', label: 'React', projects: ['trustbuy-ai'] },
   { id: 'nodejs', label: 'Node.js', projects: [] },
-  { id: 'python', label: 'Python', projects: ['trustbuy-ai', 'emotion-aware-financial-companion'] },
-  { id: 'aiml', label: 'AI / ML', projects: ['trustbuy-ai', 'emotion-aware-financial-companion'] },
+  { id: 'python', label: 'Python', projects: ['trustbuy-ai', 'emotion-aware-financial-companion', 'ai-ares-hackathon', 'wumpus-world'] },
+  { id: 'aiml', label: 'AI / ML', projects: ['trustbuy-ai', 'emotion-aware-financial-companion', 'ai-ares-hackathon', 'wumpus-world'] },
   { id: 'sql', label: 'SQL', projects: ['trustbuy-ai'] },
   { id: 'git', label: 'Git', projects: [] },
 ]
@@ -339,9 +418,9 @@ export interface ProfileOption {
 
 /** The entry screen's destination tiles — each one is a place in the portfolio, not a person. */
 export const profiles: ProfileOption[] = [
-  { id: 'projects', label: 'Projects', description: 'See the work', target: 'work', icon: 'projects', accent: '#7c6aef' },
-  { id: 'certificates', label: 'Certificates', description: 'Credentials & training', target: 'certificates', icon: 'certificates', accent: '#e0728a' },
-  { id: 'about', label: 'About', description: 'The person behind it', target: 'about', icon: 'about', accent: '#2f8fc4' },
+  { id: 'projects', label: 'Projects', description: 'See the work', target: 'work', icon: 'projects', accent: '#8b7bff' },
+  { id: 'certificates', label: 'Certificates', description: 'Credentials & training', target: 'certificates', icon: 'certificates', accent: '#f2778f' },
+  { id: 'about', label: 'About', description: 'The person behind it', target: 'about', icon: 'about', accent: '#4fb3e8' },
   { id: 'stack', label: 'Stack', description: 'Tools & technologies', target: 'stack', icon: 'stack', accent: '#9b87f5' },
   { id: 'contact', label: 'Contact', description: "Let's talk", target: 'contact', icon: 'contact', accent: '#c77da6' },
 ]

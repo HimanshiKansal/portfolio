@@ -28,7 +28,7 @@ export function MagneticButton({
   const styles =
     variant === 'primary'
       ? 'bg-off-white text-void hover:bg-violet hover:text-paper'
-      : 'border border-line text-off-white hover:border-off-white hover:bg-charcoal/[0.03]'
+      : 'border border-line text-off-white hover:border-off-white hover:bg-off-white/[0.06]'
 
   return (
     <motion.div

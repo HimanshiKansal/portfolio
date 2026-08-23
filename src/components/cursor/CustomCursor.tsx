@@ -65,13 +65,23 @@ export function CustomCursor() {
       }}
       transition={{ opacity: { duration: 0.2 } }}
     >
+      {/*
+        These colours are deliberately LITERAL white and black, not palette
+        tokens. `mix-blend-difference` computes |backdrop - source| on raw
+        channel values, so only pure white inverts correctly on both surfaces:
+        over the ivory page it resolves to near-black, and over the dark
+        pockets (project cards, case-study hero) to near-white. Using a token
+        here is what broke it — `off-white` flipped to dark ink with the light
+        palette and the cursor came out as a washed-out grey disc. The label
+        is black for the same reason: it has to punch through the white disc.
+      */}
       <motion.div
         animate={{ width: size, height: size }}
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-        className="flex items-center justify-center rounded-full border border-off-white bg-off-white/90"
+        className="flex items-center justify-center rounded-full border border-white bg-white"
       >
         {variant === 'view' && (
-          <span className="font-body text-[10px] font-semibold tracking-[0.15em] text-void">VIEW</span>
+          <span className="font-body text-[10px] font-semibold tracking-[0.15em] text-black">VIEW</span>
         )}
       </motion.div>
     </motion.div>

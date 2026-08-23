@@ -4,19 +4,20 @@ import { ParticleField } from '../effects/ParticleField'
 import { GridOverlay } from '../effects/GridOverlay'
 import { TextReveal } from '../ui/TextReveal'
 import { MagneticButton } from '../ui/MagneticButton'
+import { Portrait } from '../ui/Portrait'
 import { profile, stack } from '../../data/content'
 import { ensureGsap } from '../../lib/gsapSetup'
 import { usePrefersReducedMotion } from '../../lib/useReducedMotion'
 
 interface HeroProps {
-  onPlayIntro: () => void
   onExploreWork: () => void
+  onOpenContact: () => void
 }
 
 const EASE = [0.16, 1, 0.3, 1] as const
 const BADGE_TECH = ['python', 'react', 'aiml'] as const
 
-export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
+export function Hero({ onExploreWork, onOpenContact }: HeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null)
   const bgLayerRef = useRef<HTMLDivElement | null>(null)
   const midLayerRef = useRef<HTMLDivElement | null>(null)
@@ -77,7 +78,7 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
       <div ref={bgLayerRef} className="pointer-events-none absolute inset-0">
         <div
           className="absolute left-1/2 top-1/3 h-[55vw] w-[55vw] max-h-[640px] max-w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[120px]"
-          style={{ background: 'radial-gradient(circle, #7c6aef, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, #8b7bff, transparent 70%)' }}
         />
       </div>
 
@@ -91,16 +92,27 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
       </motion.div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1600px]">
-        <div className="overflow-hidden">
-          <motion.p
-            initial={{ y: '100%', opacity: 0 }}
-            animate={{ y: '0%', opacity: 1 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
-            className="mb-5 font-body text-base text-mist sm:text-lg"
-          >
-            Hi, I&rsquo;m Himanshi.
-          </motion.p>
-        </div>
+        {/* Sits INSIDE the max-width container so it aligns to the content's right
+            edge rather than the viewport's, level with the greeting row. Deliberately
+            not rotated — the tilt read as a mistake rather than a flourish. */}
+        <motion.span
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: EASE, delay: 1.9 }}
+          className="pointer-events-none absolute right-0 top-1 hidden rounded-full border border-line bg-void-2 px-4 py-1.5 font-body text-[11px] font-medium tracking-[0.15em] text-mist sm:block"
+        >
+          Portfolio — 2026
+        </motion.span>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: EASE, delay: 0.3 }}
+          className="mb-5 flex items-center gap-3"
+        >
+          <Portrait src={profile.photo} alt={profile.name} initials="HK" size="sm" />
+          <p className="font-body text-base text-mist sm:text-lg">Hi, I&rsquo;m Himanshi.</p>
+        </motion.div>
 
         <h1 className="font-display text-[15vw] font-medium leading-[0.92] tracking-[-0.02em] text-off-white sm:text-[9vw] lg:text-[7.2vw]">
           <TextReveal text={profile.nameParts.join(' ')} delay={0.55} />
@@ -146,6 +158,13 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
               </span>
             </span>
           )}
+          <span className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-body text-[11px] font-medium tracking-wide text-mist">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+              <path d="M5 11S9 7.6 9 4.7A4 4 0 001 4.7C1 7.6 5 11 5 11z" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
+              <circle cx="5" cy="4.7" r="1.4" stroke="currentColor" strokeWidth="1.1" />
+            </svg>
+            {profile.location}
+          </span>
           {BADGE_TECH.map((id) => (
             <span
               key={id}
@@ -165,21 +184,12 @@ export function Hero({ onPlayIntro, onExploreWork }: HeroProps) {
           <MagneticButton onClick={onExploreWork} cursor="link">
             Explore My Work
           </MagneticButton>
-          <MagneticButton variant="ghost" onClick={onPlayIntro} cursor="view">
-            Play Intro
+          <MagneticButton variant="ghost" onClick={onOpenContact} cursor="link">
+            Get in Touch
           </MagneticButton>
         </motion.div>
       </div>
 
-      {/* a small, hand-set-feeling annotation — restrained, not a sticker wall */}
-      <motion.span
-        initial={{ opacity: 0, rotate: -6, scale: 0.9 }}
-        animate={{ opacity: 1, rotate: -4, scale: 1 }}
-        transition={{ duration: 0.6, ease: EASE, delay: 2 }}
-        className="pointer-events-none absolute right-6 top-24 hidden rounded-full border border-line bg-void-2 px-4 py-1.5 font-body text-[11px] font-medium tracking-[0.15em] text-mist sm:right-10 sm:block"
-      >
-        Portfolio — 2026
-      </motion.span>
     </section>
   )
 }

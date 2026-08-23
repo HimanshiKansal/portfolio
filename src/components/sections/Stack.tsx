@@ -18,10 +18,14 @@ const NODE_POSITIONS: Record<string, { x: number; y: number; big?: boolean }> = 
   git: { x: 72, y: 44 },
 }
 
-const PROJECT_ANCHORS: { slug: string; label: string; x: number }[] = [
-  { slug: 'trustbuy-ai', label: 'TrustBuy AI', x: 16 },
-  { slug: 'emotion-aware-financial-companion', label: 'Emotion-Aware Financial Companion', x: 50 },
-  { slug: 'enterprise-expense-tracker', label: 'Enterprise Expense Tracker', x: 84 },
+/** `short` is what renders on narrow screens: the full labels are nowrap pills
+ *  centred on a percentage, so on a ~325px field the right-hand one ran past the
+ *  (clipped) edge of the constellation. x values are nudged inward for the same
+ *  reason — the anchors stay inside the field at every width. */
+const PROJECT_ANCHORS: { slug: string; label: string; short: string; x: number }[] = [
+  { slug: 'trustbuy-ai', label: 'TrustBuy AI', short: 'TrustBuy AI', x: 18 },
+  { slug: 'emotion-aware-financial-companion', label: 'Emotion-Aware Financial Companion', short: 'Emotion-Aware', x: 50 },
+  { slug: 'enterprise-expense-tracker', label: 'Enterprise Expense Tracker', short: 'Expense Tracker', x: 82 },
 ]
 
 const PROJECT_Y = 88
@@ -46,7 +50,7 @@ export function StackContent() {
           <GridOverlay fade={false} opacity={0.07} color="var(--color-paper)" />
           <div
             className="pointer-events-none absolute inset-0 opacity-40"
-            style={{ background: 'radial-gradient(50% 50% at 50% 40%, rgba(124,106,239,0.16), transparent 70%)' }}
+            style={{ background: 'radial-gradient(50% 50% at 50% 40%, rgba(139,123,255,0.18), transparent 70%)' }}
           />
 
           {/* connection lines */}
@@ -75,8 +79,8 @@ export function StackContent() {
             })}
             <defs>
               <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#7c6aef" />
-                <stop offset="100%" stopColor="#2f8fc4" />
+                <stop offset="0%" stopColor="#8b7bff" />
+                <stop offset="100%" stopColor="#4fb3e8" />
               </linearGradient>
             </defs>
           </svg>
@@ -115,7 +119,7 @@ export function StackContent() {
                   transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                   className={`flex items-center justify-center rounded-full border font-body font-semibold text-paper backdrop-blur-sm ${
                     pos.big ? 'h-20 w-20 text-sm sm:h-24 sm:w-24 sm:text-base' : 'h-14 w-14 text-[11px] sm:h-16 sm:w-16 sm:text-xs'
-                  } ${isActive ? 'border-violet bg-violet/20 shadow-[0_0_30px_rgba(124,106,239,0.4)]' : 'border-line-dark bg-charcoal-2/70'}`}
+                  } ${isActive ? 'border-violet bg-violet/20 shadow-[0_0_34px_rgba(139,123,255,0.45)]' : 'border-line-dark bg-charcoal-2/70'}`}
                 >
                   {node.label}
                 </motion.div>
@@ -133,14 +137,16 @@ export function StackContent() {
                 className="absolute -translate-x-1/2 -translate-y-1/2"
               >
                 <motion.span
+                  title={anchor.label}
                   animate={{
-                    borderColor: isConnected ? '#7c6aef' : '#38383f',
-                    color: isConnected ? '#f3f2ee' : '#8b8a92',
+                    borderColor: isConnected ? '#8b7bff' : '#34343f',
+                    color: isConnected ? '#f5f4f1' : '#918f9b',
                     opacity: activeId && !isConnected ? 0.4 : 1,
                   }}
-                  className="block whitespace-nowrap rounded-full border bg-charcoal-2/80 px-3 py-1.5 font-body text-[10px] font-semibold tracking-wide sm:px-4 sm:text-xs"
+                  className="block whitespace-nowrap rounded-full border bg-charcoal-2/80 px-2 py-1.5 font-body text-[10px] font-semibold tracking-wide sm:px-4 sm:text-xs"
                 >
-                  {anchor.label}
+                  <span className="sm:hidden">{anchor.short}</span>
+                  <span className="hidden sm:inline">{anchor.label}</span>
                 </motion.span>
               </div>
             )
